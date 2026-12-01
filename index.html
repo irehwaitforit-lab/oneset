@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원셋 · 지문 하나로 시험지 한 세트</title>
+<meta name="description" content="영어 내신 변형 문제 14개 유형 × 상·중·하. 지문을 넣으면 봉투 모의고사 시험지를 Word·PDF로 만들어 드려요.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 선생님 동료처럼 담백하고 자신 있게
+   IDEA: 봉투 모의고사 — 크라프트 봉투에서 시험지 한 세트가 빠져나오는 장면
+   PICTURE: 봉투 위로 올라온 시험지, 빨간 채점펜 동그라미와 100%
+   COLOUR/TYPE: 크라프트 갈색 + 종이 흰색 + 먹색, 채점 빨강 한 점 / Noto Sans KR
+   LAYOUT: 봉투 띠 히어로, 이어서 유형표·사용법·키 안내·FAQ, 600px 아래 세로 */
+:root{color-scheme:light dark;--kraft:light-dark(#c39a62,#6a4f30);--kraft2:light-dark(#e9d6b6,#3a2c1c);--bg:light-dark(#f6f0e6,#15120e);--paper:light-dark(#fff,#211e1a);--ink:light-dark(#1b2226,#ede8e0);--mute:light-dark(#5d6468,#aaa398);--line:light-dark(#e0d8ca,#3b352d);--red:light-dark(#d1262f,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.logo{font-weight:900;font-size:24px}.sat{font-size:12px;color:var(--mute)}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--paper)}
+.btn.sub{background:transparent}
+.hero{background:var(--kraft);color:#fff;position:relative;padding-bottom:40px}
+.hero nav .links a,.hero .sat{color:#fff;opacity:.9}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:linear-gradient(135deg,var(--kraft) 50%,transparent 50%) 0 0/28px 14px,linear-gradient(225deg,var(--kraft) 50%,transparent 50%) 0 0/28px 14px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:24px}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;margin:0 0 16px;font-weight:900;text-wrap:balance}
+.lede{font-size:18px;margin:0 0 24px;opacity:.95;max-width:34em}
+.hero .btn{border-color:#fff}.hero .btn.main{background:#fff;color:#1b2226}.hero .btn.sub{color:#fff}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.18);border-radius:20px;padding:4px 12px;font-size:14px}
+.stage{position:relative;height:400px}
+.env{position:absolute;left:4%;right:4%;bottom:0;height:46%;background:#a87d48;border-radius:10px;box-shadow:0 18px 30px rgba(0,0,0,.18)}
+.env::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 49%,#9a7140 50%) left/50% 100% no-repeat,linear-gradient(200deg,transparent 49%,#9a7140 50%) right/50% 100% no-repeat;border-radius:10px}
+.env b{position:absolute;left:18px;bottom:14px;color:#fff;font-size:14px;letter-spacing:.02em}
+.sheet{position:absolute;left:12%;right:12%;top:0;bottom:18%;background:#fff;color:#1b2226;border-radius:6px;padding:18px 20px;box-shadow:0 10px 24px rgba(0,0,0,.18);font-size:13px;line-height:1.55;overflow:hidden;animation:up 1.2s ease-out both}
+@keyframes up{from{transform:translateY(60px)}to{transform:none}}@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet h4{margin:0 0 8px;font-size:14px}.sheet .bx{border:1px solid #999;padding:6px 8px;margin:6px 0;color:#444}
+.sheet u{text-decoration-thickness:1.5px}.sheet ol{list-style:none;padding:0;margin:6px 0 0}.sheet li{padding:1px 0}
+.pen{position:absolute;right:0;top:-6%;width:96px;height:96px;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+.ok{color:var(--red);font-weight:900}
+section.band{padding:clamp(48px,6vw,80px) 0}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.sec-lede{color:var(--mute);margin:0 0 28px;max-width:40em}
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:760px){.points{grid-template-columns:minmax(0,1fr)}}
+.points h3{margin:10px 0 6px;font-size:19px}.points p{margin:0;color:var(--mute)}
+.num{display:inline-flex;width:36px;height:36px;border-radius:50%;align-items:center;justify-content:center;border:2px solid var(--red);color:var(--red);font-weight:900}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--kraft2);font-weight:700}
+td:first-child{font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+.alt{background:var(--paper)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px;max-width:760px}
+.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 58px;background:var(--bg);border-radius:12px}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font-weight:700}
+.steps b{display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.warn{font-size:14px;color:var(--mute);border-left:3px solid var(--kraft);padding:6px 0 6px 12px;margin-top:16px}
+.price{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--paper);border-radius:16px;padding:28px}
+.price .big{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}
+.price .btn{border-color:var(--paper);background:var(--paper);color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;min-height:28px}
+summary::after{content:"+";float:right;color:var(--mute)}details[open] summary::after{content:"–"}
+details p{margin:8px 0 0;color:var(--mute)}
+footer{padding:32px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){.links{display:none}td:first-child{white-space:normal}table{font-size:13px}.stage{height:340px}td,th{padding:9px 10px;font-size:14px}}
+</style></head><body>
+<header class="hero"><div class="wrap">
+ <nav><a href="#" class="brand"><span class="logo">원셋</span><span class="sat">100% Satisfaction</span></a>
+  <div class="links"><a href="#types">유형</a><a href="#how">사용법</a><a href="#guide">키 발급</a><a href="#price">요금</a><a href="#faq">자주 묻는 질문</a></div></nav>
+ <div class="hgrid">
+  <div>
+   <h1>지문 하나 넣으면,<br>시험지 한 세트.</h1>
+   <p class="lede">영어 내신 변형 문제 14개 유형을 상·중·하로 골라 담으세요. 원셋이 문항을 만들고, 다시 풀어서 정답을 검사한 뒤 봉투 모의고사 양식의 Word·PDF로 드려요.</p>
+   <div class="cta"><a class="btn main" href="app.html">지금 만들어 보기</a><a class="btn sub" href="#guide">무료 키 발급 안내</a></div>
+   <ul class="chips"><li>정답 자동 검사</li><li>망한 문항만 다시 뽑기</li><li>Word·PDF 바로 저장</li><li>AI 비용 0원으로 시작</li></ul>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <div class="sheet">
+    <h4>3. 다음 글의 밑줄 친 부분 중, 어법상 틀린 것은? <span style="color:#999;font-weight:400">[중]</span></h4>
+    <div class="bx">Most of them ① <u>did not wait for inspiration</u>; instead, they built daily routines ② <u>that made creative work possibly</u>. A novelist might write every morning, ③ <u>whether she feels inspired or not</u>…</div>
+    <ol><li>① ② <span class="ok">◯</span> ③ ④ ⑤</li></ol>
+    <div style="margin-top:8px;color:#666">정답 ② · make + 목적어 + 형용사(possible)</div>
+   </div>
+   <svg class="pen" viewBox="0 0 110 110"><circle cx="55" cy="55" r="44" fill="none" stroke="#d1262f" stroke-width="5" stroke-dasharray="250 40" transform="rotate(-20 55 55)"/><text x="55" y="64" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="26" fill="#d1262f">100%</text></svg>
+   <div class="env"><b>봉투 모의고사 · 1세트</b></div>
+  </div>
+ </div>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+ <h2>시험 기간, 변형 문제 만들기가 제일 힘들잖아요</h2>
+ <p class="sec-lede">10년 차 영어 강사가 내신 대비하며 쓰던 출제 기준을 그대로 담았어요. 형식만 바꾼 게 아니라 학교 시험처럼 난이도를 문제 형식으로 조절해요.</p>
+ <div class="points">
+  <div><span class="num">1</span><h3>기준표로 출제</h3><p>유형마다 상·중·하 규칙이 정해져 있어요. 어법 상은 밑줄 7개 개수형, 내용 일치 상은 영어 선지 모두 고르기처럼요.</p></div>
+  <div><span class="num">2</span><h3>다시 풀어서 검사</h3><p>문항을 만든 뒤 정답을 모르는 상태로 한 번 더 풀어요. 답이 다르면 빨간 표시로 알려 드려요.</p></div>
+  <div><span class="num">3</span><h3>마음에 안 들면 그 문항만</h3><p>시험지 전체를 다시 만들 필요 없어요. 문항마다 다시 뽑기·난이도 바꾸기·빼기가 있어요.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="types"><div class="wrap">
+ <h2>14개 유형 × 상·중·하</h2>
+ <p class="sec-lede">객관식 10개, 서술형 4개. 칸을 눌러 개수만 정하면 돼요.</p>
+ <div class="scroll"><table>
+  <thead><tr><th>유형</th><th>하</th><th>중</th><th>상</th></tr></thead>
+  <tbody id="tt"></tbody></table></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+ <h2>이렇게 써요</h2>
+ <p class="sec-lede">처음 한 번만 키를 연결하면, 다음부터는 지문만 넣으면 돼요.</p>
+ <ol class="steps">
+  <li><b>AI 연결</b>무료 Gemini 키(또는 Claude 키)를 붙여 넣고 연결을 눌러요. 키는 선생님 브라우저에만 저장돼요.</li>
+  <li><b>지문과 주문</b>시험 범위 지문을 붙이고, 유형별 상·중·하 칸에 문항 수를 정해요.</li>
+  <li><b>시험지 받기</b>미리보기에서 확인하고 다시 뽑기로 다듬은 뒤, Word로 받거나 PDF로 인쇄해요.</li>
+ </ol>
+ <p style="margin-top:24px"><a class="btn main" href="app.html">출제 화면 열기</a></p>
+</div></section>
+
+<section class="band alt" id="guide"><div class="wrap">
+ <h2>API 키 3분 발급 안내</h2>
+ <p class="sec-lede">API 키는 AI를 쓸 수 있게 해 주는 개인 열쇠예요. 문제를 만들 때 드는 AI 비용은 이 키로 처리되고, 원셋은 키를 받아 가지 않아요.</p>
+ <div class="two">
+  <div><h3>Google Gemini · 무료로 시작</h3>
+   <ol class="steps">
+    <li><b>Google AI Studio 접속</b><a href="https://aistudio.google.com/apikey">aistudio.google.com</a>에 들어가 구글 계정으로 로그인해요.</li>
+    <li><b>API 키 만들기</b>'API 키 만들기(Create API key)'를 누르고 만들어진 키를 복사해요.</li>
+    <li><b>원셋에 붙여 넣기</b>출제 화면 0번 칸에 붙이고 연결을 누르면 끝이에요.</li>
+   </ol>
+   <p class="warn">무료 등급은 하루 사용량 한도가 있고, 입력한 내용이 구글 서비스 개선에 쓰일 수 있어요. 학생 이름 같은 개인정보는 넣지 마세요. 많이 쓰면 구글 쪽에서 유료로 바꿀 수 있어요.</p></div>
+  <div><h3>Anthropic Claude · 유료</h3>
+   <ol class="steps">
+    <li><b>Claude Console 가입</b><a href="https://console.anthropic.com">console.anthropic.com</a>에서 가입하고 결제 카드를 등록해요.</li>
+    <li><b>키 만들기</b>API Keys 메뉴에서 새 키를 만들고 복사해요. 월 사용 한도도 정해 두세요.</li>
+    <li><b>원셋에 붙여 넣기</b>출제 화면에서 AI를 Claude로 바꾸고 키를 붙여요.</li>
+   </ol>
+   <p class="warn">쓴 만큼만 결제돼요. 화면 메뉴 이름은 각 회사 사정에 따라 조금 바뀔 수 있어요.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="price"><div class="wrap">
+ <div class="price"><div><div class="big">베타 기간 무료</div><div style="opacity:.85;margin-top:6px">지금은 누구나 무료로 써 볼 수 있어요. 정식 요금은 곧 안내할게요.</div></div><a class="btn" href="app.html">무료로 시작하기</a></div>
+</div></section>
+
+<section class="band alt" id="faq"><div class="wrap" style="max-width:820px">
+ <h2>자주 묻는 질문</h2>
+ <details><summary>지문은 원셋이 제공하나요?</summary><p>아니요. 지문은 선생님이 직접 넣어요. 원셋은 지문을 저장하거나 모아 두지 않고, 선생님 브라우저에서 AI로만 보내요. 지문과 만든 문제의 사용 범위는 선생님 책임으로 지켜 주세요.</p></details>
+ <details><summary>API 키가 새어 나가지 않나요?</summary><p>키는 선생님 브라우저의 저장 공간에만 남고 원셋 서버로 보내지 않아요. 공용 컴퓨터에서는 쓴 뒤 키를 지워 주세요.</p></details>
+ <details><summary>한글(HWP) 파일로도 받을 수 있나요?</summary><p>Word(.docx) 파일은 한글에서 바로 열려요. 열어서 학원 양식에 맞게 다듬어 쓰시면 돼요.</p></details>
+ <details><summary>Gemini와 Claude 중 뭐가 좋아요?</summary><p>처음엔 무료인 Gemini로 써 보세요. 상 난이도 문항이 많거나 품질을 더 올리고 싶으면 Claude를 추천해요.</p></details>
+ <details><summary>휴대폰·태블릿에서도 되나요?</summary><p>네, 브라우저만 있으면 돼요. 시험지 저장과 인쇄는 컴퓨터나 태블릿이 편해요.</p></details>
+ <details><summary>검사에서 빨간 표시가 뜨면요?</summary><p>다시 풀었을 때 정답이 달랐다는 뜻이에요. 그 문항만 다시 뽑거나 직접 확인해 주세요.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 원셋 · 100% Satisfaction · 영어 내신 변형 문제 출제 도구</div></footer>
+<script>
+{
+const T=[["어법","단어 밑줄 5개, 틀린 것 1개","구·절 밑줄, 틀린 것 1개","긴 밑줄 여러 개, 틀린 것 개수"],["어휘","영영풀이로 단어 고르기","반의어로 바꾼 어색한 낱말 1개","어색한 것 모두 고르기"],["내용 일치·불일치","우리말 선지","쉬운 영어 선지","영어 선지 + 모두 고르기"],["순서 배열","단락 3개","단락 4개","문장 전부 섞기"],["문장 삽입","단서 분명","흐름으로 판단","두 문장 삽입"],["빈칸 추론","단어·연결어","구 단위","절·문장 또는 (A)(B)"],["주제·제목·요지","우리말 선지","영어 선지","비유적 제목"],["요약문 완성","지문 단어 그대로","본문에 없는 어려운 유의어","요약문 전체 패러프레이징"],["무관한 문장","주제에서 벗어난 문장","관점이 다른 문장","키워드 겹치고 논리만 깨는 문장"],["지칭 추론","바로 앞 대상","다른 대상 고르기","this가 가리키는 내용(영어 선지)"],["✎ 조건 영작","단어 제시 + 조건 1개","조건 2~3개","단어 없이 조건 3개 이상"],["✎ 배열 영작","그대로 배열","형태 변형 1~2개","불필요 단어 + 변형 + 추가"],["✎ 어법 고쳐 쓰기","밑줄 중 1개 고치기","밑줄 없이 2개","개수 모름 + 이유 쓰기"],["✎ 요약문 빈칸 쓰기","첫 글자 제시","지문에서 찾아 쓰기","품사·파생어 변형"]];
+const tb=document.getElementById("tt");
+T.forEach(r=>{const tr=document.createElement("tr");r.forEach(c=>{const td=document.createElement("td");td.textContent=c;tr.append(td);});tb.append(tr);});
+}
+</script>
+</body></html>

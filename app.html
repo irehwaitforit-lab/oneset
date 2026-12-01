@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>원셋 · 변형 문제 출제</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 일하는 도구, 차분하고 정확하게
+   IDEA: 봉투 모의고사 — 크라프트 봉투 위에 흰 시험지, 빨간 채점펜
+   PICTURE: 주문표와 바로 옆에 쌓이는 시험지 카드가 곧 그림
+   COLOUR/TYPE: 크라프트 갈색 + 종이 흰색 + 먹색, 채점 빨강 한 점 / Noto Sans KR
+   LAYOUT: 위 봉투 띠, 왼쪽 지문·주문표, 오른쪽 시험지 미리보기, 600px 아래 세로로 */
+:root{color-scheme:light dark;--kraft:light-dark(#c39a62,#5a4329);--kraft2:light-dark(#e7d3b3,#3a2c1c);--bg:light-dark(#f3ece0,#171410);--paper:light-dark(#ffffff,#221f1b);--ink:light-dark(#1d2327,#ece7df);--mute:light-dark(#5f666a,#a9a297);--line:light-dark(#ded6c8,#3b352d);--red:light-dark(#c8202a,#ff6b6b);--ok:light-dark(#21724f,#6fd3a2);--lo:light-dark(#dcefe5,#1f3a2d);--mid:light-dark(#fbefd2,#40331a);--hi:light-dark(#f8dcdc,#4a2222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--kraft);color:#fff;padding:22px max(4vw,16px) 26px;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:linear-gradient(135deg,var(--kraft) 50%,transparent 50%) 0 0/28px 14px,linear-gradient(225deg,var(--kraft) 50%,transparent 50%) 0 0/28px 14px}
+nav.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.brand{display:flex;align-items:baseline;gap:8px;color:#fff;text-decoration:none}.logo{font-weight:900;font-size:22px}.sat{font-size:12px;opacity:.85}.navl{color:#fff;font-size:14px}
+h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.1;font-weight:900;text-wrap:balance}
+header p{margin:6px 0 0;font-size:15px;opacity:.92}
+main{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;padding:34px max(4vw,16px) 48px;max-width:1360px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 0 var(--line)}
+h2{font-size:18px;margin:0 0 10px;font-weight:700}
+label.s{font-size:14px;color:var(--mute)}
+textarea{width:100%;min-height:190px;font:15px/1.6 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical}
+input[type=text],input[type=password]{width:100%;font:16px inherit;font-family:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-size:15px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--kraft);outline-offset:2px}
+button.main{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700;width:100%;font-size:17px;margin-top:12px}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.presets button{font-size:14px;min-height:38px}
+table.ord{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.ord th{font-weight:500;color:var(--mute);font-size:13px;padding:4px}
+.ord td{padding:3px 4px;border-top:1px solid var(--line)}
+.ord td:first-child{white-space:nowrap}
+.ord .sub td:first-child{color:var(--mute)}
+.cnt{width:100%;min-width:44px;min-height:38px;padding:0;font-weight:700}
+.cnt.on{background:var(--kraft2);border-color:var(--kraft)}
+.tot{font-size:14px;color:var(--mute);margin-top:8px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:var(--kraft);transition:width .3s}
+.status{font-size:14px;color:var(--mute);margin-top:6px;min-height:22px}
+.sheet-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sheet-head h2{margin:0}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:40px 20px;text-align:center;color:var(--mute)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.card .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.qn{font-weight:900;font-size:18px}
+.tag{font-size:13px;padding:1px 9px;border-radius:20px;font-weight:700}
+.lv-하{background:var(--lo)}.lv-중{background:var(--mid)}.lv-상{background:var(--hi)}
+.chk{font-size:13px;margin-left:auto}.chk.ok{color:var(--ok)}.chk.bad{color:var(--red);font-weight:700}
+.inst{font-weight:700;margin:4px 0 8px;white-space:pre-wrap}
+.box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:15px;line-height:1.7;background:var(--bg)}
+.box b{margin-right:6px}
+.passage{font-size:15px;line-height:1.75;margin:8px 0}
+.part{margin:6px 0 6px 10px;font-size:15px}
+u{text-decoration-thickness:1.5px;text-underline-offset:3px}
+ol.opts{list-style:none;padding:0;margin:8px 0 0}ol.opts li{padding:2px 0 2px 8px}
+.ans{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}
+.ans strong{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tools button,.tools select{font-size:14px;min-height:38px}
+select{font:inherit;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0 8px}
+.err{color:var(--red);font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--kraft);border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes s{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style></head><body>
+<header><nav class="top"><a href="index.html" class="brand"><span class="logo">원셋</span><span class="sat">100% Satisfaction</span></a><a href="index.html#guide" class="navl">키 발급 안내</a></nav><h1>변형 문제 출제</h1><p>지문을 넣고 유형·난이도·개수를 고르면 봉투 모의고사 시험지를 만들어요. 문항마다 다시 풀어서 정답을 검사해요.</p></header>
+<script src="docx.js"></script>
+<main>
+<section>
+ <div class="panel" id="setup">
+  <h2>0. AI 연결</h2>
+  <div class="row"><label class="s" for="prov">AI</label><select id="prov"><option value="gemini">Google Gemini (무료로 시작)</option><option value="claude">Anthropic Claude</option></select></div>
+  <label class="s" for="key" style="display:block;margin-top:10px">API 키</label>
+  <div class="row"><input type="password" id="key" placeholder="발급받은 키를 붙여 넣으세요" autocomplete="off" style="flex:1"><button id="keyGo">연결</button></div>
+  <label class="s" for="model" style="display:block;margin-top:10px">모델</label>
+  <select id="model" style="width:100%"><option value="">연결하면 목록이 떠요</option></select>
+  <div class="status" id="keyst"></div>
+  <div class="note">키는 이 브라우저에만 저장되고 원셋 서버로 보내지 않아요. 키가 없다면 <a href="index.html#guide">3분 발급 안내</a>를 보세요.</div>
+ </div>
+ <div class="panel" style="margin-top:16px">
+  <h2>1. 지문</h2>
+  <label class="s" for="ttl">시험지 제목</label>
+  <input type="text" id="ttl" placeholder="내신 변형 모의고사">
+  <div style="height:10px"></div>
+  <label class="s" for="src">출처 (예: 고1 11월 모의고사 30번)</label>
+  <input type="text" id="src" placeholder="출처를 적어 두면 시험지에 같이 찍혀요">
+  <label class="s" for="psg" style="display:block;margin-top:10px">영어 지문</label>
+  <textarea id="psg"></textarea>
+  <div class="note" id="psgnote">연습용 견본 지문이 들어 있어요. 시험 범위 지문으로 바꿔 붙여 넣으세요.</div>
+ </div>
+ <div class="panel" style="margin-top:16px">
+  <h2>2. 주문표</h2>
+  <div class="row presets"><button data-p="s1">1단계 (어법·순서·빈칸 중)</button><button data-p="mid">객관식 중 1개씩</button><button data-p="clr">비우기</button></div>
+  <table class="ord"><thead><tr><th style="text-align:left">유형</th><th>하</th><th>중</th><th>상</th></tr></thead><tbody id="ord"></tbody></table>
+  <div class="tot" id="tot"></div>
+  <button class="main" id="go">시험지 만들기</button>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="status" id="status"></div>
+ </div>
+</section>
+<section>
+ <div class="sheet-head"><h2>3. 시험지 미리보기</h2>
+  <div class="row"><button id="dlDoc" disabled>Word로 받기</button><button id="dlHtml" disabled>PDF로 인쇄</button><button id="copy" disabled>텍스트 복사</button></div></div>
+ <div id="dlmsg" class="note"></div>
+ <div id="sheet"><div class="empty">주문표에서 문항 수를 고르고 <b>시험지 만들기</b>를 누르면 여기에 문항이 쌓여요.</div></div>
+</section>
+</main>
+<script>
+{
+const TYPES=[
+["어법",0,{하:"단어 단위 밑줄 5개(①~⑤). 어법상 틀린 것 1개 고르기.",중:"구·절 단위 밑줄 5개(①~⑤). 틀린 것 1개 고르기.",상:"구·절 단위 긴 밑줄 7개(ⓐ~ⓖ). '어법상 틀린 것의 개수는?' 선지는 ① 1개 ② 2개 ③ 3개 ④ 4개 ⑤ 5개. 틀린 것은 2~4개."}],
+["어휘",0,{하:"영영풀이를 하나 제시하고, 그 풀이에 해당하는 지문 속 단어 고르기(선지 5개는 모두 지문에 있는 단어).",중:"밑줄 5개(①~⑤) 중 1개를 반의어로 바꿔 놓고, 문맥상 낱말의 쓰임이 적절하지 않은 것 1개 고르기.",상:"밑줄 5개(①~⑤) 중 2개를 문맥에 안 맞게 바꿔 놓고, 적절하지 않은 것을 모두 고르시오."}],
+["내용 일치·불일치",0,{하:"우리말 선지 5개. 일치 또는 불일치 1개 고르기.",중:"영어 선지 5개, 중학생도 아는 쉬운 단어로만. 일치 또는 불일치(NOT true) 1개.",상:"영어 선지 5개, 지문을 바꿔 쓴(paraphrase) 문장. 일치(또는 불일치)하는 것을 모두 고르시오. 정답 2개."}],
+["순서 배열",0,{하:"첫 부분을 '주어진 글'로 두고 나머지를 단락 3개 (A)(B)(C)로 나눠 섞기. 연결어·지시어 단서가 분명한 지점에서 나눔.",중:"주어진 글 + 단락 4개 (A)(B)(C)(D)로 나눠 섞기.",상:"주어진 글 다음 문장 전부를 문장 단위 (A)~(F)로 섞기. 객관식 5지선다. 다른 순서도 말이 되는 경우는 선지에서 뺄 것."}],
+["문장 삽입",0,{하:"지문에서 연결어·대명사 단서가 분명한 문장 1개를 빼서 '주어진 문장'으로 두고, 지문에 ( ① )~( ⑤ ) 위치 표시.",중:"연결어 단서가 약해 흐름으로 판단해야 하는 문장 1개를 빼서 주어진 문장으로. 위치 ( ① )~( ⑤ ).",상:"문장 2개 (A)(B)를 빼고 지문에 ( a )~( e ) 위치 표시. 두 문장의 위치를 바르게 짝지은 것 고르기."}],
+["빈칸 추론",0,{하:"단어 1개 또는 연결어 빈칸. 선지 5개 단어.",중:"주제문의 구(phrase) 빈칸. 선지 5개 구.",상:"절·문장 단위 빈칸 1개, 또는 빈칸 2개 (A)(B) 짝 선지. 오답은 매력적으로."}],
+["주제·제목·요지",0,{하:"글의 요지, 우리말 선지 5개.",중:"글의 주제, 영어 선지 5개.",상:"글의 제목, 영어 선지 5개. 정답은 비유적인 제목, 오답은 지문 일부만 말하거나 반대 내용."}],
+["요약문 완성",0,{하:"요약문 1문장 + 빈칸 (A)(B). 정답은 지문 단어 그대로. 선지는 (A)–(B) 짝 5개.",중:"요약문 + 빈칸 (A)(B). 정답은 본문에 없는 어려운 유의어(예: innate, persistent). 반대 뜻 단어를 오답에 섞기.",상:"요약문 자체를 본문 표현 없이 완전히 바꿔 쓴(paraphrase) 문장 + 빈칸 (A)(B)."}],
+["무관한 문장",0,{하:"주제에서 확실히 벗어난 문장 1개를 지문 중간에 끼워 넣고, 연속된 다섯 문장 앞에 ①~⑤ 번호.",중:"같은 소재지만 관점이 다른 문장 1개를 끼워 넣기. ①~⑤ 번호.",상:"키워드는 겹치지만 논리 흐름만 깨는 문장 1개를 끼워 넣기. ①~⑤ 번호."}],
+["지칭 추론",0,{하:"밑줄 친 대명사(it 등)가 가리키는 대상 고르기. 대상은 바로 앞 문장에 있음.",중:"대명사 5개(①~⑤)에 밑줄. 그중 가리키는 대상이 나머지 넷과 다른 것 고르기(두 대상이 섞이게).",상:"밑줄 친 this 등 지시어가 가리키는 '내용' 고르기. 선지는 영어로 바꿔 쓴(paraphrase) 문장 5개."}],
+["조건 영작",1,{하:"지문 속 핵심 문장 하나를 우리말로 주고, 영작할 단어 제시 + 조건 1개(예: 관계사 사용).",중:"조건 2~3개(단어 형태 변형, 단어 수 제한 등).",상:"단어 제시 없이 지문 내용(요지 등)을 한 문장으로. 조건 3개 이상(구문, 주어, 단어 수 등)."}],
+["배열 영작",1,{하:"우리말 + 보기 단어를 그대로 배열.",중:"보기 단어 중 1~2개 형태를 바꿔야 함.",상:"필요 없는 단어 1개 포함 + 1개 형태 변형 + 1개 단어 추가."}],
+["어법 고쳐 쓰기",1,{하:"밑줄 5개(ⓐ~ⓔ) 중 틀린 것 1개를 찾아 고치기.",중:"밑줄 없이 지문 일부에서 틀린 곳 2개 찾아 고치기.",상:"틀린 곳 개수를 알려 주지 않고(실제 2~3개) 모두 찾아 고치고 고친 이유까지 쓰기."}],
+["요약문 빈칸 쓰기",1,{하:"요약문 빈칸 2개, 첫 글자 제시.",중:"요약문 빈칸 2개, 지문에서 찾아 그대로 쓰기.",상:"요약문 빈칸 2~3개, 지문 단어를 품사·파생어로 바꿔 쓰기."}]];
+const LV=["하","중","상"];
+const SAME=new Set(["내용 일치·불일치","주제·제목·요지","요약문 완성","조건 영작","배열 영작","요약문 빈칸 쓰기"]);
+const NOFIX=new Set(["어법|상","어휘|상","내용 일치·불일치|상"]);
+const COMMON=`[공통 규칙]
+1. 지문 문장은 바꾸지 않는다. 변형은 문제로 만드는 부분(밑줄, 빈칸, 순서, 삽입 위치, 끼워 넣는 문장)에만 한다.
+2. 객관식은 선지 5개. 오답은 그럴듯해야 하며, 눈에 띄게 말이 안 되는 선지는 금지.
+3. 정답은 하나(모두 고르기는 정답 묶음 하나). 만든 뒤 스스로 다시 풀어 확인한다.
+4. 해설: 정답 근거 1~2문장 + 오답 체크. 어법·어휘는 고친 형태를 같이 쓴다.
+5. 서술형은 모범답안과 감점 기준(어순, 형태, 철자, 조건 위반)을 낸다.
+6. 발문은 한국 고등학교 내신 시험 말투로 쓴다.`;
+const SCHEMA=`JSON 하나만 출력한다(설명·코드블록 금지). 키:
+{"instruction":"발문(한국어 또는 영어)","given":"주어진 글/주어진 문장/영영풀이 등 상자에 넣을 글(없으면 \\"\\")","given2":[["(A)","문장"],["(B)","문장"]] (두 문장 삽입일 때만, 아니면 []),
+"passage":"문제용 지문. 밑줄은 [[①|밑줄 칠 부분]] 형식(번호 없는 밑줄은 [[|this]]). 빈칸은 ________ 또는 ___(A)___. 삽입 위치는 ( ① ). 무관한 문장 번호는 ① 를 문장 앞에. 순서 배열이면 \\"\\"",
+"parts":[["(A)","단락"],...] (순서 배열일 때만, 아니면 []),"summary":"요약문(요약 유형만, 아니면 \\"\\")","conditions":["조건1",...] (서술형만, 아니면 []),
+"options":["선지1","선지2","선지3","선지4","선지5"] (번호 없이, 서술형이면 []),"answer":"객관식은 ①~⑤ (복수면 \\"②, ⑤\\"), 서술형은 모범답안","explanation":"해설"}`;
+const $=s=>document.querySelector(s);
+const NUM="①②③④⑤";
+const SAMPLE="Many people believe that creativity is a rare gift that only a few are born with. However, research on creative professionals suggests a different picture. Most of them did not wait for inspiration to arrive; instead, they built daily routines that made creative work possible. A novelist might write five hundred words every morning, whether she feels inspired or not. A composer might sit at the piano at the same hour each day. Over time, these small habits produce a large body of work, and among that work, some pieces turn out to be remarkable. In other words, quality often comes from quantity. The person who produces more ideas has more chances to find a good one. This does not mean that talent is meaningless, but it does mean that talent without practice rarely shows itself. So if you want to be more creative, the first step is not to search for a brilliant idea. It is to start making things regularly, even when the results seem ordinary.";
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let order={};let items=[];let sample=null,downloads=null;let busy=false;
+$("#psg").value=store.get("lily.psg")||SAMPLE;$("#src").value=store.get("lily.src")||"";
+if(store.get("lily.psg")&&store.get("lily.psg")!==SAMPLE)$("#psgnote").textContent="지난번에 넣은 지문을 불러왔어요.";
+try{order=JSON.parse(store.get("lily.ord")||'{"어법|중":1,"순서 배열|중":1,"빈칸 추론|중":1}')}catch(e){order={}}
+$("#psg").addEventListener("input",()=>store.set("lily.psg",$("#psg").value));
+$("#src").addEventListener("input",()=>store.set("lily.src",$("#src").value));
+function drawOrder(){
+ $("#ord").innerHTML=TYPES.map(([t,w],i)=>`<tr class="${w?"sub":""}"><td>${w?"✎ ":""}${t}</td>${LV.map(l=>{const n=order[t+"|"+l]||0;return `<td><button class="cnt${n?" on":""}" data-k="${t}|${l}" aria-label="${t} ${l} 문항 수">${n}</button></td>`}).join("")}</tr>`).join("");
+ const tot=Object.values(order).reduce((a,b)=>a+b,0);
+ $("#tot").textContent=tot?`총 ${tot}문항 · 칸을 누를 때마다 0→1→2→3`:"칸을 눌러 문항 수를 정하세요 (누를 때마다 0→1→2→3). ✎는 서술형.";
+ store.set("lily.ord",JSON.stringify(order));
+}
+$("#ord").addEventListener("click",e=>{const b=e.target.closest(".cnt");if(!b)return;const k=b.dataset.k;order[k]=((order[k]||0)+1)%4;if(!order[k])delete order[k];drawOrder();});
+document.querySelector(".presets").addEventListener("click",e=>{const p=e.target.dataset.p;if(!p)return;order={};
+ if(p==="s1")["어법","순서 배열","빈칸 추론"].forEach(t=>order[t+"|중"]=1);
+ if(p==="mid")TYPES.filter(x=>!x[1]).forEach(([t])=>order[t+"|중"]=1);drawOrder();});
+drawOrder();
+// render helpers
+function marked(el,s){const re=/\[\[(.*?)\|(.*?)\]\]/g;let i=0,m;while((m=re.exec(s))){el.append(s.slice(i,m.index));if(m[1])el.append(m[1]+" ");const u=document.createElement("u");u.textContent=m[2];el.append(u);i=re.lastIndex;}el.append(s.slice(i));return el;}
+const plain=s=>(s||"").replace(/\[\[(.*?)\|(.*?)\]\]/g,(a,l,t)=>(l?l+" ":"")+"<"+t+">");
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+function isWrite(t){return TYPES.find(x=>x[0]===t)[1]===1}
+function renderSheet(){
+ const sh=$("#sheet");sh.textContent="";
+ if(!items.length){sh.innerHTML='<div class="empty">주문표에서 문항 수를 고르고 <b>시험지 만들기</b>를 누르면 여기에 문항이 쌓여요.</div>';setDl(false);return;}
+ items.forEach((it,idx)=>{
+  const c=mk("article","card");const top=mk("div","top");
+  top.append(mk("span","qn",(idx+1)+"."),mk("span","tag lv-"+it.lv,it.type+" · "+it.lv));
+  const chk=mk("span","chk");
+  if(it.state==="busy"){chk.innerHTML='<span class="spin"></span>';chk.append(it.msg||"만드는 중");}
+  else if(it.state==="wait"){chk.textContent="대기 중";}
+  else if(it.state==="err"){chk.className="chk bad";chk.textContent=it.msg;}
+  else if(it.check==="ok"){chk.className="chk ok";chk.textContent="✓ 다시 풀어도 정답 일치";}
+  else if(it.check&&it.check.startsWith("bad")){chk.className="chk bad";chk.textContent="다시 풀었더니 "+it.check.slice(4)+" → 확인 필요";}
+  else if(it.check==="write"){chk.textContent="서술형 · 모범답안 확인";}
+  top.append(chk);c.append(top);
+  const q=it.q;
+  if(q){
+   c.append(mk("div","inst",q.instruction));
+   if(q.given)c.append(mk("div","box",q.given));
+   (q.given2||[]).forEach(g=>{const b=mk("div","box");b.append(mk("b",null,g[0]),g[1]);c.append(b);});
+   if(q.passage)c.append(marked(mk("div","passage"),q.passage));
+   (q.parts||[]).forEach(p=>{const d=mk("div","part");d.append(mk("b",null,p[0]+" "),p[1]);c.append(d);});
+   if(q.summary){const b=mk("div","box");b.append(mk("b",null,"<요약문>"),q.summary);c.append(b);}
+   if(q.conditions&&q.conditions.length){const b=mk("div","box");b.append(mk("b",null,"<조건>"));q.conditions.forEach((x,i)=>b.append(mk("div",null,(i+1)+") "+x)));c.append(b);}
+   if(q.options&&q.options.length){const ol=mk("ol","opts");q.options.forEach((o,i)=>ol.append(mk("li",null,NUM[i]+" "+o)));c.append(ol);}
+   const a=mk("div","ans");a.append(mk("strong",null,"정답 "+q.answer),document.createElement("br"),q.explanation||"");c.append(a);
+  }
+  const tl=mk("div","tools");
+  const rb=mk("button",null,"다시 뽑기");rb.disabled=busy;rb.onclick=()=>regen(idx);
+  const sel=mk("select");LV.forEach(l=>{const o=mk("option",null,"난이도 "+l);o.value=l;if(l===it.lv)o.selected=true;sel.append(o);});sel.disabled=busy;sel.onchange=()=>{it.lv=sel.value;regen(idx);};
+  const db=mk("button",null,"빼기");db.disabled=busy;db.onclick=()=>{items.splice(idx,1);renderSheet();};
+  tl.append(rb,sel,db);c.append(tl);sh.append(c);
+ });
+ setDl(items.some(i=>i.q)&&!busy);
+}
+function setDl(on){["#dlDoc","#dlHtml","#copy"].forEach(s=>$(s).disabled=!on);}
+function parseJSON(t){const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<0)throw new Error("형식 오류");return JSON.parse(t.slice(a,b+1));}
+function pickTarget(){const c=[0,0,0,0,0];items.forEach(i=>{if(i.q&&/^[①-⑤]$/.test((i.q.answer||"").trim()))c[NUM.indexOf(i.q.answer.trim())]++;});const m=Math.min(...c);const cand=c.map((v,i)=>v===m?i:-1).filter(i=>i>=0);return NUM[cand[Math.floor(Math.random()*cand.length)]];}
+async function gen(it){
+ const rule=TYPES.find(x=>x[0]===it.type)[2][it.lv];const w=isWrite(it.type);
+ const tgt=(!w&&!NOFIX.has(it.type+"|"+it.lv))?pickTarget():null;
+ const others=items.filter(x=>x!==it&&x.q).map(x=>x.type+" "+x.lv).join(", ");
+ const prompt=`너는 한국 고등학교 영어 내신 변형 문제를 만드는 출제자의 조수다.
+[유형] ${it.type}${w?" (서술형)":""}
+[난이도] ${it.lv}
+[이 칸의 출제 규칙] ${rule}
+${COMMON}
+${tgt?`[정답 번호] 정답이 반드시 ${tgt}번이 되도록 선지를 배치한다.`:""}
+${others?`[같은 지문으로 이미 낸 문항] ${others} — 이 문항들과 정답 힌트가 겹치지 않게.`:""}
+[지문]
+${$("#psg").value.trim()}
+
+${SAME.has(it.type)||(it.type==="어휘"&&it.lv==="하")?'[중요] 이 유형은 지문을 바꾸지 않으므로 passage 값은 "=" 한 글자만 쓴다(지문을 다시 쓰지 말 것).':""}
+${SCHEMA}`;
+ const r=await sample(prompt,{modelTier:it.lv==="상"?"complex":"default",cache:false});
+ const q=parseJSON(r.text);
+ if(q.passage==="="||(SAME.has(it.type)&&!/\[\[|_{3,}|\( ?[①-⑤a-e] ?\)/.test(q.passage||"")))q.passage=$("#psg").value.trim();
+ q.options=(q.options||[]).map(o=>String(o).replace(/^\s*[①-⑤]\s*/,""));
+ return q;
+}
+async function verify(it){
+ const q=it.q;if(isWrite(it.type)){it.check="write";return;}
+ const txt=[q.instruction,q.given,(q.given2||[]).map(g=>g.join(" ")).join("\n"),plain(q.passage),(q.parts||[]).map(p=>p.join(" ")).join("\n"),q.summary?"<요약문> "+q.summary:"",(q.options||[]).map((o,i)=>NUM[i]+" "+o).join("\n")].filter(Boolean).join("\n\n");
+ const r=await sample(`다음 영어 시험 문제를 풀어라. <...>는 밑줄 친 부분이다. 정답 번호만 JSON으로: {"answer":"③"} (여러 개면 "②, ⑤").\n\n${txt}`,{modelTier:"quick",cache:false});
+ const norm=s=>(String(s).match(/[①-⑤]/g)||[]).sort().join(",");
+ const got=parseJSON(r.text).answer;
+ it.check=norm(got)===norm(q.answer)?"ok":"bad:"+got;
+}
+async function one(it){
+ it.state="busy";it.msg="만드는 중";renderSheet();
+ try{it.q=await gen(it);it.msg="다시 풀어 검사 중";renderSheet();await verify(it);it.state="done";}
+ catch(e){it.state="err";it.msg=e&&e.code==="rate_limited"?"잠깐 쉬었다가 다시 뽑기를 눌러 주세요":e&&e.code==="bad_key"?"API 키를 확인해 주세요":e&&e.code==="network"?"인터넷 연결을 확인해 주세요":"만들지 못했어요. 다시 뽑기를 눌러 주세요";if(e&&(e.code==="rate_limited"||e.code==="bad_key"))throw e;}
+}
+async function run(list){
+ busy=true;$("#go").disabled=true;let done=0,next=0,stop=false;$("#prog").style.width="0%";
+ list.forEach(it=>{it.state="wait";it.msg="대기 중";});
+ const t0=Date.now();
+ const upd=()=>{$("#prog").style.width=(done/list.length*100)+"%";$("#status").textContent=`${done}/${list.length} 완료 · 동시에 2문항씩 만드는 중`;};
+ upd();
+ const worker=async()=>{while(!stop&&next<list.length){const it=list[next++];try{await one(it);}catch(e){stop=true;}done++;upd();}};
+ await Promise.all([worker(),worker()]);
+ list.filter(x=>x.state==="wait"||x.state==="busy").forEach(x=>{x.state="err";x.msg="멈춤 · 다시 뽑기를 눌러 주세요";});
+ busy=false;$("#go").disabled=!sample;const bad=items.filter(i=>i.check&&i.check.startsWith("bad")).length;
+ $("#status").textContent=`완료 · ${items.filter(i=>i.q).length}문항 · ${Math.round((Date.now()-t0)/1000)}초${bad?` · 검사 불일치 ${bad}개는 다시 뽑기를 눌러 보세요`:""}`;renderSheet();
+}
+$("#go").onclick=()=>{
+ if(!sample||busy)return;if(!$("#psg").value.trim()){$("#status").textContent="지문을 먼저 넣어 주세요.";return;}
+ const list=[];TYPES.forEach(([t])=>LV.forEach(l=>{for(let i=0;i<(order[t+"|"+l]||0);i++)list.push({type:t,lv:l});}));
+ if(!list.length){$("#status").textContent="주문표에서 문항 수를 골라 주세요.";return;}
+ items=list;run(list);
+};
+function regen(idx){if(busy||!sample)return;const it=items[idx];it.q=null;it.check=null;run([it]);}
+// export
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mhtml=s=>esc(s).replace(/\[\[(.*?)\|(.*?)\]\]/g,(a,l,t)=>(l?l+" ":"")+"<u>"+t+"</u>");
+function examHTML(){
+ const ok=items.filter(i=>i.q);const src=$("#src").value.trim();
+ const qs=ok.map((it,i)=>{const q=it.q;return `<div class="q"><p class="ins"><b>${i+1}. ${esc(q.instruction).replace(/\n/g,"<br>")}</b> <span class="lv">[${esc(it.lv)}]</span></p>${q.given?`<div class="bx">${esc(q.given)}</div>`:""}${(q.given2||[]).map(g=>`<div class="bx"><b>${esc(g[0])}</b> ${esc(g[1])}</div>`).join("")}${q.passage?`<div class="bx">${mhtml(q.passage)}</div>`:""}${(q.parts||[]).map(p=>`<p class="pt"><b>${esc(p[0])}</b> ${esc(p[1])}</p>`).join("")}${q.summary?`<div class="bx"><b>&lt;요약문&gt;</b> ${esc(q.summary)}</div>`:""}${q.conditions&&q.conditions.length?`<div class="bx"><b>&lt;조건&gt;</b><br>${q.conditions.map((c,j)=>(j+1)+") "+esc(c)).join("<br>")}</div>`:""}${q.options&&q.options.length?q.options.map((o,j)=>`<p class="op">${NUM[j]} ${esc(o)}</p>`).join(""):`<p class="op">답: ________________________________</p>`}</div>`}).join("");
+ const ans=`<table><tr><th>번호</th><th>유형</th><th>난이도</th><th>정답</th><th>해설</th></tr>${ok.map((it,i)=>`<tr><td>${i+1}</td><td>${esc(it.type)}</td><td>${esc(it.lv)}</td><td>${esc(it.q.answer)}</td><td>${esc(it.q.explanation)}</td></tr>`).join("")}</table>`;
+ return `<html><head><meta charset="utf-8"><title>${esc(TITLE())}</title><style>body{font-family:"Malgun Gothic","Noto Sans KR",sans-serif;font-size:10.5pt;line-height:1.6;max-width:760px;margin:24px auto;color:#111}h1{text-align:center;font-size:18pt;margin:0}.sub{text-align:center;color:#666;margin:4px 0 18px}.q{margin:0 0 18px;page-break-inside:avoid}.ins{margin:0 0 6px}.lv{color:#888;font-size:9pt}.bx{border:1px solid #777;padding:8px 10px;margin:6px 0}.pt{margin:4px 0 4px 12px}.op{margin:2px 0 2px 16px}table{border-collapse:collapse;width:100%;font-size:9.5pt}th,td{border:1px solid #999;padding:4px 6px;vertical-align:top}th{background:#eee}.pb{page-break-before:always}</style></head><body><h1>${esc(TITLE())}</h1><p class="sub">${esc(src||"")}${src?" · ":""}${ok.length}문항</p>${qs}<h2 class="pb">정답 및 해설</h2>${ans}<p style="text-align:right;color:#888;font-size:9pt">원셋으로 만든 시험지</p></body></html>`;
+}
+const ERR={declined:"저장을 취소했어요.",rate_limited:"저장 창이 이미 떠 있어요. 잠시 뒤 다시 눌러 주세요.",host_unavailable:"이 앱에서는 파일 저장이 안 돼요. 브라우저나 컴퓨터에서 열어 주세요.",too_large:"파일이 너무 커요."};
+async function save(name,data){
+ if(!downloads){$("#dlmsg").textContent="이 화면에서는 파일 저장을 쓸 수 없어요. 텍스트 복사를 써 주세요.";return;}
+ try{await downloads.save({filename:name,data});$("#dlmsg").textContent="";}
+ catch(e){$("#dlmsg").textContent=ERR[e&&e.code]||("저장하지 못했어요 ("+(e&&e.code||"오류")+").");}
+}
+function buildDocx(){
+ const D=window.docx;const F="Malgun Gothic";
+ const r=(t,o={})=>new D.TextRun({text:String(t??""),font:F,size:o.size||21,bold:o.bold,underline:o.u?{}:undefined,color:o.color});
+ const bx={top:{style:D.BorderStyle.SINGLE,size:6,color:"777777",space:4},bottom:{style:D.BorderStyle.SINGLE,size:6,color:"777777",space:4},left:{style:D.BorderStyle.SINGLE,size:6,color:"777777",space:6},right:{style:D.BorderStyle.SINGLE,size:6,color:"777777",space:6}};
+ const P=(runs,o={})=>new D.Paragraph({children:Array.isArray(runs)?runs:[r(runs,o)],spacing:{after:o.after??60,before:o.before||0,line:288},indent:o.indent,alignment:o.align,keepNext:o.keepNext,keepLines:true,border:o.box?bx:undefined});
+ const mk=s=>{const out=[];const re=/\[\[(.*?)\|(.*?)\]\]/g;let i=0,m;s=String(s||"");while((m=re.exec(s))){out.push(r(s.slice(i,m.index)));if(m[1])out.push(r(m[1]+" "));out.push(r(m[2],{u:1}));i=re.lastIndex;}out.push(r(s.slice(i)));return out;};
+ const ok=items.filter(i=>i.q);const src=$("#src").value.trim();const b=[];
+ b.push(P([r(TITLE(),{bold:true,size:30})],{align:D.AlignmentType.CENTER,after:40}));
+ b.push(P([r((src?src+" · ":"")+ok.length+"문항",{size:19,color:"666666"})],{align:D.AlignmentType.CENTER,after:60}));
+ b.push(P([r("이름: ____________   반: ______   점수: ______",{size:19})],{align:D.AlignmentType.RIGHT,after:200}));
+ ok.forEach((it,i)=>{const q=it.q;const L=String(q.instruction||"").split("\n");
+  b.push(P([r((i+1)+". "+L[0],{bold:true}),r("  ["+it.lv+"]",{size:18,color:"888888"})],{before:160,after:80,keepNext:true}));
+  L.slice(1).forEach(l=>b.push(P(l,{indent:{left:200},keepNext:true})));
+  if(q.given)b.push(P(q.given,{box:true,after:100,keepNext:true}));
+  (q.given2||[]).forEach(g=>b.push(P([r(g[0]+" ",{bold:true}),r(g[1])],{box:true,after:60,keepNext:true})));
+  if(q.passage)b.push(P(mk(q.passage),{box:true,after:100}));
+  (q.parts||[]).forEach(p=>b.push(P([r(p[0]+" ",{bold:true}),r(p[1])],{indent:{left:200}})));
+  if(q.summary)b.push(P([r("<요약문> ",{bold:true}),r(q.summary)],{box:true,after:100,keepNext:true}));
+  if(q.conditions&&q.conditions.length)b.push(P([r("<조건> ",{bold:true}),...q.conditions.map((c,j)=>r((j?"   ":"")+(j+1)+") "+c))],{box:true,after:100}));
+  if(q.options&&q.options.length)q.options.forEach((o,j)=>b.push(P(NUM[j]+" "+o,{indent:{left:300},after:30,keepNext:j<q.options.length-1})));
+  else b.push(P([r("답: ________________________________________",{color:"888888"})],{indent:{left:200},before:60}));
+ });
+ b.push(new D.Paragraph({children:[new D.PageBreak()]}));
+ b.push(P([r("정답 및 해설",{bold:true,size:28})],{after:160}));
+ const W=[600,1700,700,2600,4000];
+ const c=(t,w,h)=>new D.TableCell({width:{size:w,type:D.WidthType.DXA},shading:h?{type:D.ShadingType.CLEAR,fill:"2F6F5E",color:"auto"}:undefined,margins:{top:40,bottom:40,left:80,right:80},children:[new D.Paragraph({children:[r(t,{bold:h,color:h?"FFFFFF":undefined,size:18})]})]});
+ b.push(new D.Table({columnWidths:W,width:{size:9600,type:D.WidthType.DXA},rows:[new D.TableRow({tableHeader:true,children:["번호","유형","난이도","정답","해설"].map((t,i)=>c(t,W[i],true))}),...ok.map((it,i)=>new D.TableRow({cantSplit:true,children:[c(String(i+1),W[0]),c(it.type,W[1]),c(it.lv,W[2]),c(it.q.answer,W[3]),c(it.q.explanation,W[4])]}))]}));
+ b.push(P([r("원셋으로 만든 시험지",{size:17,color:"888888"})],{align:D.AlignmentType.RIGHT,before:120}));
+ return D.Packer.toBlob(new D.Document({sections:[{properties:{page:{margin:{top:1000,bottom:1000,left:1100,right:1100}}},children:b}]}));
+}
+const stamp=()=>{const d=new Date();return `${d.getMonth()+1}${String(d.getDate()).padStart(2,"0")}`};
+$("#dlDoc").onclick=async()=>{
+ if(!window.docx){$("#dlmsg").textContent="Word 만들기 도구를 불러오지 못했어요. 새로고침해 주세요.";return;}
+ $("#dlmsg").textContent="Word 파일 만드는 중…";
+ try{const blob=await buildDocx();await save(`원셋_변형모의고사_${stamp()}.docx`,blob);}catch(e){$("#dlmsg").textContent="Word 파일을 만들지 못했어요.";}
+};
+$("#dlHtml").onclick=()=>save(`원셋_변형모의고사_${stamp()}.html`,"\ufeff"+examHTML());
+$("#copy").onclick=async()=>{
+ const t=items.filter(i=>i.q).map((it,i)=>{const q=it.q;return [`${i+1}. ${q.instruction} [${it.lv}]`,q.given,(q.given2||[]).map(g=>g.join(" ")).join("\n"),plain(q.passage),(q.parts||[]).map(p=>p.join(" ")).join("\n"),q.summary?"<요약문> "+q.summary:"",(q.conditions||[]).map((c,j)=>(j+1)+") "+c).join("\n"),(q.options||[]).map((o,j)=>NUM[j]+" "+o).join("\n")].filter(Boolean).join("\n")}).join("\n\n")+"\n\n[정답]\n"+items.filter(i=>i.q).map((it,i)=>`${i+1}. ${it.q.answer} — ${it.q.explanation}`).join("\n");
+ try{await navigator.clipboard.writeText(t);$("#dlmsg").textContent="복사했어요.";}catch(e){$("#dlmsg").textContent="복사가 막혔어요.";}
+};
+$("#go").disabled=true;
+const cfg={provider:store.get("os.prov")||"gemini",key:store.get("os.key")||"",model:store.get("os.model")||""};
+$("#prov").value=cfg.provider;$("#key").value=cfg.key;$("#ttl").value=store.get("os.ttl")||"";
+$("#ttl").addEventListener("input",()=>store.set("os.ttl",$("#ttl").value));
+window.TITLE=()=>($("#ttl").value.trim()||"내신 변형 모의고사");
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const err=(code,msg)=>{const e=new Error(msg||code);e.code=code;return e;};
+async function http(url,opt){
+ let res;try{res=await fetch(url,opt);}catch(e){throw err("network","인터넷 연결을 확인해 주세요");}
+ const txt=await res.text();let j=null;try{j=JSON.parse(txt)}catch(e){}
+ if(res.status===429)throw err("rate_limited");
+ if(res.status===401||res.status===403||(res.status===400&&/key/i.test(txt)))throw err("bad_key");
+ if(!res.ok)throw err("api",(j&&j.error&&j.error.message)||("오류 "+res.status));
+ return j;
+}
+async function callAI(prompt){
+ const k=cfg.key,m=cfg.model;
+ if(cfg.provider==="gemini"){
+  const j=await http(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":k},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json",temperature:0.7}})});
+  const t=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts||[]).map(p=>p.text||"").join("");
+  if(!t)throw err("api","빈 응답");return t;
+ }
+ const j=await http("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:m,max_tokens:4000,messages:[{role:"user",content:prompt}]})});
+ return (j.content||[]).map(c=>c.text||"").join("");
+}
+async function withRetry(prompt){
+ for(let i=0;i<4;i++){
+  try{return await callAI(prompt);}
+  catch(e){if(e.code==="rate_limited"&&i<3){$("#status").textContent=`AI 사용량 한도에 걸려 ${15*(i+1)}초 쉬었다가 이어서 만들어요…`;await sleep(15000*(i+1));continue;}throw e;}
+ }
+}
+async function listModels(){
+ if(cfg.provider==="gemini"){
+  const j=await http("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":cfg.key}});
+  return (j.models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes("generateContent")&&/gemini/i.test(x.name)&&!/(image|tts|audio|live|embedding|vision|learnlm|robotics|computer)/i.test(x.name)).map(x=>({id:x.name.replace(/^models\//,""),name:x.displayName||x.name}));
+ }
+ const j=await http("https://api.anthropic.com/v1/models?limit=100",{headers:{"x-api-key":cfg.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"}});
+ return (j.data||[]).map(x=>({id:x.id,name:x.display_name||x.id}));
+}
+function pickDefault(ms){
+ const pref=cfg.provider==="gemini"?[/flash(?!.*lite)/i,/pro/i]:[/sonnet/i,/opus/i,/haiku/i];
+ for(const re of pref){const f=ms.filter(x=>re.test(x.id)&&!/preview|exp/i.test(x.id));if(f.length)return f.sort((a,b)=>b.id.localeCompare(a.id))[0].id;}
+ return ms[0]&&ms[0].id;
+}
+async function connect(){
+ cfg.provider=$("#prov").value;cfg.key=$("#key").value.trim();
+ if(!cfg.key){$("#keyst").textContent="API 키를 넣어 주세요.";return;}
+ $("#keyst").textContent="연결 확인 중…";$("#keyGo").disabled=true;
+ try{
+  const ms=await listModels();if(!ms.length)throw err("api","쓸 수 있는 모델이 없어요");
+  const keep=ms.find(x=>x.id===cfg.model)?cfg.model:pickDefault(ms);
+  $("#model").innerHTML="";ms.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name+" ("+x.id+")";if(x.id===keep)o.selected=true;$("#model").append(o);});
+  cfg.model=keep;store.set("os.prov",cfg.provider);store.set("os.key",cfg.key);store.set("os.model",cfg.model);
+  sample=async(p)=>({text:await withRetry(p)});
+  $("#keyst").textContent="✓ 연결됐어요. 이제 시험지를 만들 수 있어요.";$("#go").disabled=false;$("#status").textContent="";
+ }catch(e){
+  sample=null;$("#go").disabled=true;
+  $("#keyst").textContent=e.code==="bad_key"?"키가 맞지 않아요. 다시 확인해 주세요.":e.code==="rate_limited"?"잠시 뒤 다시 눌러 주세요.":("연결하지 못했어요: "+e.message);
+ }finally{$("#keyGo").disabled=false;}
+}
+$("#keyGo").onclick=connect;
+$("#prov").onchange=()=>{cfg.model="";$("#model").innerHTML='<option value="">연결하면 목록이 떠요</option>';$("#keyst").textContent="";sample=null;$("#go").disabled=true;};
+$("#model").onchange=()=>{cfg.model=$("#model").value;store.set("os.model",cfg.model);};
+downloads={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data],{type:"text/html"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}};
+$("#dlHtml").onclick=()=>{const f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.append(f);f.srcdoc=examHTML();f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(e){$("#dlmsg").textContent="인쇄 창을 열지 못했어요.";}setTimeout(()=>f.remove(),60000);};};
+if(cfg.key)connect();else $("#status").textContent="먼저 0번에서 AI를 연결해 주세요.";
+}
+</script>
+</body></html>
