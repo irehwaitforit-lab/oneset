@@ -80,7 +80,7 @@ export async function generateSet(rawPassage: string, order: OrderLine[], llm: L
   const t0 = Date.now();
   const passage = normalizePassage(rawPassage);
   const sentences = splitSentences(passage);
-  if (sentences.length < 5) throw new Error(`지문이 너무 짧아요 (${sentences.length}문장). 5문장 이상 넣어 주세요.`);
+  if (sentences.length < 3) throw new Error(`지문이 너무 짧아요 (${sentences.length}문장). 3문장 이상 넣어 주세요.`);
   const rng = seededRng(config.seed ?? Date.now());
 
   const jobs: { type: TypeName; level: Level }[] = [];
@@ -121,6 +121,11 @@ export async function makeItem(index: number, type: TypeName, level: Level, ctx:
   const item: ItemResult = { index, type, level, status: "failed", question: null, attempts: [], problems: [], warnings: [], costUSD: 0, usage: ZERO };
   const pblock = passageBlock(ctx, config.source);
   let feedback: string[] = [];
+  const why = spec.feasible?.(ctx);
+  if (why) {
+    item.problems = [why];
+    return item; // AI를 부르지 않음 (비용 0)
+  }
 
   for (let a = 0; a <= config.maxRetries; a++) {
     let attempt: Attempt;

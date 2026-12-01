@@ -169,6 +169,7 @@ function fixSpec(level: "중" | "상"): Spec<z.infer<typeof FixOut>> {
   return {
     schema: FixOut,
     objective: false,
+    feasible: (ctx) => (ctx.sentences.length < 3 ? "지문이 너무 짧음" : null),
     task: () =>
       `지문에서 연속된 4~7문장(from~to)을 골라 싣고, 그 안의 ${level === "중" ? "정확히 2곳" : "2~3곳"}을 어법상 틀린 형태로 바꾼다(밑줄 없이). errors에 바꾼 곳마다 원래 위치(${TARGET_HELP})와 wrong(틀린 형태), reason(고친 이유).\nexplanation: 채점 기준(위치·수정${level === "상" ? "·이유" : ""} 부분 점수).`,
     build(out, ctx) {

@@ -26,6 +26,10 @@ function orderSpec(level: "하" | "중" | "상"): Spec<z.infer<typeof OrderOut>>
   return {
     schema: OrderOut,
     objective: true,
+    feasible: (ctx) => {
+      const need = level === "상" ? 6 : want[0] + 1;
+      return ctx.sentences.length < need ? `지문이 ${ctx.sentences.length}문장이라 순서 배열 ${level}(${need}문장 이상)을 낼 수 없음` : null;
+    },
     task: (ctx) =>
       level === "상"
         ? `given_end를 정해 그 뒤 문장이 정확히 5~6개 남게 하고, 남은 문장을 한 문장씩 단락으로 삼는다(part_starts = given_end+1, given_end+2, ... 마지막 문장까지). 문장 순서가 하나로만 정해지는지(연결어·지시어·대명사 단서) 확인하고, 다른 순서도 말이 되면 given_end를 바꾼다. 지문은 ${ctx.sentences.length}문장.\nexplanation: 정답 순서의 근거(단서 표현).`
@@ -115,6 +119,10 @@ function insertionSpec(level: "하" | "중" | "상"): Spec<z.infer<typeof InsOut
   return {
     schema: InsOut,
     objective: true,
+    feasible: (ctx) => {
+      const need = two ? 8 : 7;
+      return ctx.sentences.length < need ? `지문이 ${ctx.sentences.length}문장이라 문장 삽입 ${level}(${need}문장 이상, 위치 5곳)을 낼 수 없음` : null;
+    },
     task: (ctx) =>
       two
         ? `서로 떨어진(붙어 있지 않은) 문장 2개를 골라 remove에 지문 순서대로 쓴다. 첫 문장은 고르지 않는다. 각 문장의 위치가 흐름으로 하나로 정해져야 하지만, 다른 후보 위치도 그럴듯해 보이는 문장이 좋다. 지문은 ${ctx.sentences.length}문장.\nexplanation: 두 문장이 들어갈 자리의 근거.`
@@ -206,6 +214,7 @@ function irrelevantSpec(level: "하" | "중" | "상"): Spec<z.infer<typeof IrrOu
   return {
     schema: IrrOut,
     objective: true,
+    feasible: (ctx) => (ctx.sentences.length < 5 ? `지문이 ${ctx.sentences.length}문장이라 무관한 문장을 낼 수 없음` : null),
     task: (ctx) =>
       `${IRR_HELP[level]}을 영어로 1개 쓰고, insert_after에 끼워 넣을 자리(그 번호 문장 바로 뒤)를 정한다. 첫 문장 바로 뒤나 마지막 문장 뒤는 피한다. 지문 문체·길이와 비슷하게. 지문은 ${ctx.sentences.length}문장. 번호(①~⑤)는 프로그램이 붙인다.\nexplanation: 그 문장이 흐름과 관계없는 이유.`,
     build(out, ctx) {

@@ -1,2 +1,4 @@
 node_modules/
 out/
+# 실제 시험 지문은 저작권 때문에 공개 저장소에 올리지 않음 (드라이브 AI작업 폴더에 보관)
+samples/real/

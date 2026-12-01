@@ -74,6 +74,15 @@ test("비용 합계 = 출제 + 다시 풀기, 모델별 단가 적용", async ()
   assert.ok(opus > 30 * haiku);
 });
 
+test("짧은 지문: 낼 수 없는 유형은 AI를 부르지 않고 이유와 함께 실패", async () => {
+  const llm = new MockLLM();
+  const r = await generateSet("Cats sleep a lot. They nap in the sun. Dogs bark at night. Birds sing at dawn. Fish swim all day. Cows eat grass.", [{ type: "문장 삽입", level: "중", count: 1 }], llm, noSolve);
+  assert.equal(r.items[0].status, "failed");
+  assert.match(r.items[0].problems[0], /6문장이라 문장 삽입/);
+  assert.equal(llm.calls.length, 0);
+  assert.equal(r.costUSD, 0);
+});
+
 test("42칸 전체(지문 A, 지칭 제외) 한 번에 돌리면 모두 통과, 정답 번호가 고르게", async () => {
   const order = TYPE_NAMES.filter((t) => t !== "지칭 추론").flatMap((type) => LEVELS.map((level) => ({ type, level, count: 1 })));
   const r = await generateSet(PASSAGE_A, order, new MockLLM(), { ...noSolve, concurrency: 5 });

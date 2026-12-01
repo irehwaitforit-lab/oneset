@@ -71,4 +71,6 @@ export interface Spec<T = any> {
   build: (out: T, ctx: BuildContext) => BuildResult;
   /** 다시 풀기 검사 대상인지 (객관식) */
   objective: boolean;
+  /** 이 지문으로 낼 수 있는지 AI 부르기 전에 확인. 안 되면 이유 (돈 안 씀) */
+  feasible?: (ctx: BuildContext) => string | null;
 }
