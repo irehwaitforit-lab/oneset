@@ -1,0 +1,24 @@
+{
+  "name": "oneset-engine",
+  "version": "1.0.0",
+  "description": "원셋 출제 엔진: 지문 → 변형문제 + 코드 검사 + 비용 측정",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "gen": "tsx src/cli.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "type": "module"
+}
