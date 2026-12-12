@@ -17,7 +17,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14
 nav.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.brand{display:flex;align-items:baseline;gap:8px;color:#fff;text-decoration:none}.logo{font-weight:900;font-size:22px}.sat{font-size:12px;opacity:.85}.navl{color:#fff;font-size:14px}
 h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.1;font-weight:900;text-wrap:balance}
 header p{margin:6px 0 0;font-size:15px;opacity:.92}
-main{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;padding:34px max(4vw,16px) 48px;max-width:1360px;margin:0 auto}
+main{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:24px;padding:18px max(4vw,16px) 48px;max-width:1360px;margin:0 auto}main[hidden]{display:none}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 0 var(--line)}
 h2{font-size:18px;margin:0 0 10px;font-weight:700}
@@ -64,10 +64,22 @@ select{font:inherit;min-height:38px;border-radius:10px;border:1px solid var(--li
 .note{font-size:13px;color:var(--mute);margin-top:8px}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--kraft);border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes s{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.tabs{display:flex;gap:8px;padding:30px max(4vw,16px) 0;max-width:1360px;margin:0 auto}
+.tabs button{min-height:42px;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+.crit{padding:18px max(4vw,16px) 48px;max-width:1360px;margin:0 auto}
+.crit p{margin:0 0 10px;max-width:70ch}.crit ul{margin:0;padding-left:20px;max-width:75ch}.crit li{margin:4px 0}
+.crit-t{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}
+.crit-t th,.crit-t td{border-top:1px solid var(--line);padding:10px;vertical-align:top;text-align:left}
+.crit-t thead th{border-top:0;padding-top:0}
+.crit-t tbody th{white-space:nowrap;font-weight:700}
+.crit-t td{width:30%}
+@media(max-width:760px){.crit-t thead{display:none}.crit-t tr,.crit-t th,.crit-t td{display:block;width:auto}.crit-t tbody th{font-size:16px;padding:12px 0 2px}.crit-t td{border-top:0;padding:4px 0}.crit-t td::before{content:attr(data-lv);display:inline-block;font-weight:700;font-size:12px;padding:0 9px;border-radius:20px;margin-right:8px;background:var(--mid)}.crit-t td[data-lv="하"]::before{background:var(--lo)}.crit-t td[data-lv="상"]::before{background:var(--hi)}.crit-t tbody tr{padding-bottom:10px}}
 </style></head><body>
 <header><nav class="top"><a href="index.html" class="brand"><span class="logo">원셋</span><span class="sat">100% Satisfaction</span></a><a href="index.html#guide" class="navl">키 발급 안내</a></nav><h1>변형 문제 출제</h1><p>지문을 넣고 유형·난이도·개수를 고르면 봉투 모의고사 시험지를 만들어요. 문항마다 다시 풀어서 정답을 검사해요.</p></header>
 <script src="docx.js"></script>
-<main>
+<div class="tabs" role="tablist" aria-label="화면 고르기"><button role="tab" id="tab-make" aria-selected="true" aria-controls="makeview">출제</button><button role="tab" id="tab-crit" aria-selected="false" aria-controls="critview">난이도 기준표</button></div>
+<main id="makeview">
 <section>
  <div class="panel" id="setup">
   <h2>0. AI 연결</h2>
@@ -107,6 +119,31 @@ select{font:inherit;min-height:38px;border-radius:10px;border:1px solid var(--li
  <div id="sheet"><div class="empty">주문표에서 문항 수를 고르고 <b>시험지 만들기</b>를 누르면 여기에 문항이 쌓여요.</div></div>
 </section>
 </main>
+<section id="critview" class="crit" hidden>
+ <div class="panel">
+  <h2>난이도 기준표</h2>
+  <p>원셋은 유형마다 하·중·상을 아래 기준으로 나눠서 출제해요. 주문표의 칸 하나가 이 표의 칸 하나예요. ✎ 표시는 서술형이에요.</p>
+  <table class="crit-t"><thead><tr><th scope="col">유형</th><th scope="col"><span class="tag lv-하">하</span></th><th scope="col"><span class="tag lv-중">중</span></th><th scope="col"><span class="tag lv-상">상</span></th></tr></thead><tbody id="critbody"></tbody></table>
+ </div>
+ <div class="panel" style="margin-top:16px">
+  <h2>모든 문항에 공통인 기준</h2>
+  <ul>
+   <li>지문 문장은 바꾸지 않아요. 달라지는 건 밑줄, 빈칸, 순서, 삽입 위치, 끼워 넣는 문장뿐이에요.</li>
+   <li>객관식은 선지 5개에 정답 하나예요. ‘모두 고르시오’ 칸만 정답이 2개예요.</li>
+   <li>문항마다 정답 근거와 오답 체크 해설이 붙어요. 서술형은 모범답안과 감점 기준이 나와요.</li>
+   <li>영작 문항은 영작할 문장을 지문에서 가리고 실어요.</li>
+   <li>지문으로 기준을 지킬 수 없는 칸은 억지로 만들지 않고 건너뛰어요.</li>
+  </ul>
+ </div>
+ <div class="panel" style="margin-top:16px">
+  <h2>문항마다 거치는 검사</h2>
+  <ul>
+   <li><b>코드 검사</b> 만든 문항을 원문과 글자 단위로 대조해요. 밑줄 밖 문장이 바뀌었거나 정답 번호가 실제로 바꾼 자리와 다르면 한 번 다시 만들어요.</li>
+   <li><b>다시 풀기 검사</b> 답을 모르는 상태로 문제를 다시 풀어서 정답이 같은지 봐요.</li>
+   <li>두 검사를 통과해도 출제 전에 한 번은 직접 훑어봐 주세요.</li>
+  </ul>
+ </div>
+</section>
 <script>
 {
 const TYPES=[
@@ -437,6 +474,11 @@ $("#copy").onclick=async()=>{
  const t=items.filter(i=>i.q).map((it,i)=>{const q=it.q;return [`${i+1}. ${q.instruction} [${it.lv}]`,q.given,(q.given2||[]).map(g=>g.join(" ")).join("\n"),plain(q.passage),(q.parts||[]).map(p=>p.join(" ")).join("\n"),q.summary?"<요약문> "+q.summary:"",(q.conditions||[]).map((c,j)=>(j+1)+") "+c).join("\n"),(q.options||[]).map((o,j)=>NUM[j]+" "+o).join("\n")].filter(Boolean).join("\n")}).join("\n\n")+"\n\n[정답]\n"+items.filter(i=>i.q).map((it,i)=>`${i+1}. ${it.q.answer} — ${it.q.explanation}`).join("\n");
  try{await navigator.clipboard.writeText(t);$("#dlmsg").textContent="복사했어요.";}catch(e){$("#dlmsg").textContent="복사가 막혔어요.";}
 };
+// 난이도 기준표 탭: 출제에 쓰는 규칙을 그대로 보여 준다
+$("#critbody").innerHTML=TYPES.map(([t,w,r])=>`<tr><th scope="row">${w?"✎ ":""}${esc(t)}</th>${LV.map(l=>`<td data-lv="${l}">${esc(r[l])}</td>`).join("")}</tr>`).join("");
+function showTab(){const c=location.hash==="#criteria";$("#critview").hidden=!c;$("#makeview").hidden=c;$("#tab-make").setAttribute("aria-selected",String(!c));$("#tab-crit").setAttribute("aria-selected",String(c));}
+$("#tab-make").onclick=()=>{location.hash="make";showTab();};$("#tab-crit").onclick=()=>{location.hash="criteria";showTab();};
+addEventListener("hashchange",showTab);showTab();
 $("#go").disabled=true;
 const cfg={provider:store.get("os.prov")||"gemini",key:store.get("os.key")||"",model:store.get("os.model")||""};
 $("#prov").value=cfg.provider;$("#key").value=cfg.key;$("#ttl").value=store.get("os.ttl")||"";
