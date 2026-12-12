@@ -148,19 +148,19 @@ select{font:inherit;min-height:38px;border-radius:10px;border:1px solid var(--li
 {
 const TYPES=[
 ["어법",0,{하:"단어 단위 밑줄 5개(①~⑤). 어법상 틀린 것 1개 고르기.",중:"구·절 단위 밑줄 5개(①~⑤). 틀린 것 1개 고르기.",상:"구·절 단위 긴 밑줄 7개(ⓐ~ⓖ). '어법상 틀린 것의 개수는?' 선지는 ① 1개 ② 2개 ③ 3개 ④ 4개 ⑤ 5개. 틀린 것은 2~4개."}],
-["어휘",0,{하:"영영풀이를 하나 제시하고, 그 풀이에 해당하는 지문 속 단어 고르기(선지 5개는 모두 지문에 있는 단어).",중:"밑줄 5개(①~⑤) 중 1개를 반의어로 바꿔 놓고, 문맥상 낱말의 쓰임이 적절하지 않은 것 1개 고르기.",상:"밑줄 5개(①~⑤) 중 2개를 문맥에 안 맞게 바꿔 놓고, 적절하지 않은 것을 모두 고르시오."}],
-["내용 일치·불일치",0,{하:"우리말 선지 5개. 일치 또는 불일치 1개 고르기.",중:"영어 선지 5개, 중학생도 아는 쉬운 단어로만. 일치 또는 불일치(NOT true) 1개.",상:"영어 선지 5개, 지문을 바꿔 쓴(paraphrase) 문장. 일치(또는 불일치)하는 것을 모두 고르시오. 정답 2개."}],
+["어휘",0,{하:"영영풀이를 하나 제시하고, 그 풀이에 해당하는 지문 속 단어 고르기(선지 5개는 모두 지문에 있는 단어). 발문은 '고르시오'로 끝낸다.",중:"밑줄 5개(①~⑤) 중 1개를 반의어로 바꿔 놓고, 문맥상 낱말의 쓰임이 적절하지 않은 것 1개 고르기.",상:"밑줄 5개(①~⑤) 중 2개를 문맥에 안 맞게 바꿔 놓고, 적절하지 않은 것을 모두 고르시오. 선지는 번호 조합으로 만들지 않는다: options에는 밑줄 친 낱말 다섯 개를 번호 순서대로 적고 answer에 번호 두 개를 적는다."}],
+["내용 일치·불일치",0,{하:"우리말 선지 5개. 일치 또는 불일치 1개 고르기.",중:"영어 선지 5개, 중학생도 아는 쉬운 단어로만. 일치 또는 불일치(NOT true) 1개.",상:"영어 선지 5개, 지문을 바꿔 쓴(paraphrase) 문장. 일치(또는 불일치)하는 것을 모두 고르시오. 정답 2개. 발문에 정답 개수를 밝히지 않는다. options에는 문장 다섯 개를, answer에는 번호 두 개를 적는다."}],
 ["순서 배열",0,{하:"첫 부분을 '주어진 글'로 두고 나머지를 단락 3개 (A)(B)(C)로 나눠 섞기. 연결어·지시어 단서가 분명한 지점에서 나눔.",중:"주어진 글 + 단락 4개 (A)(B)(C)(D)로 나눠 섞기.",상:"주어진 글 다음 문장 전부를 문장 단위 (A)~(F)로 섞기. 객관식 5지선다. 다른 순서도 말이 되는 경우는 선지에서 뺄 것."}],
-["문장 삽입",0,{하:"지문에서 연결어·대명사 단서가 분명한 문장 1개를 빼서 '주어진 문장'으로 두고, 지문에 ( ① )~( ⑤ ) 위치 표시.",중:"연결어 단서가 약해 흐름으로 판단해야 하는 문장 1개를 빼서 주어진 문장으로. 위치 ( ① )~( ⑤ ).",상:"문장 2개 (A)(B)를 빼고 지문에 ( a )~( e ) 위치 표시. 두 문장의 위치를 바르게 짝지은 것 고르기."}],
+["문장 삽입",0,{하:"지문에서 연결어·대명사 단서가 분명한 문장 1개를 빼서 '주어진 문장'으로 두고, 지문에 ( ① )~( ⑤ ) 위치 표시. 글의 첫 문장은 빼지 않는다.",중:"연결어 단서가 약해 흐름으로 판단해야 하는 문장 1개를 빼서 주어진 문장으로. 위치 ( ① )~( ⑤ ). 글의 첫 문장은 빼지 않는다.",상:"문장 2개 (A)(B)를 빼고 지문에 ( a )~( e ) 위치 표시. 두 문장의 위치를 바르게 짝지은 것 고르기."}],
 ["빈칸 추론",0,{하:"단어 1개 또는 연결어 빈칸. 선지 5개 단어.",중:"주제문의 구(phrase) 빈칸. 선지 5개 구.",상:"절·문장 단위 빈칸 1개, 또는 빈칸 2개 (A)(B) 짝 선지. 오답은 매력적으로."}],
-["주제·제목·요지",0,{하:"글의 요지, 우리말 선지 5개.",중:"글의 주제, 영어 선지 5개.",상:"글의 제목, 영어 선지 5개. 정답은 비유적인 제목, 오답은 지문 일부만 말하거나 반대 내용."}],
+["주제·제목·요지",0,{하:"글의 요지, 우리말 선지 5개. 선지는 다섯 개 모두 완결된 문장으로 쓴다.",중:"글의 주제(topic), 영어 선지 5개. 발문은 주제를 묻고 선지는 다섯 개 모두 명사구로 쓴다.",상:"글의 제목, 영어 선지 5개. 정답은 비유적인 제목, 오답은 지문 일부만 말하거나 반대 내용."}],
 ["요약문 완성",0,{하:"요약문 1문장 + 빈칸 (A)(B). 정답은 지문 단어 그대로. 선지는 (A)–(B) 짝 5개.",중:"요약문 + 빈칸 (A)(B). 정답은 본문에 없는 어려운 유의어(예: innate, persistent). 반대 뜻 단어를 오답에 섞기.",상:"요약문 자체를 본문 표현 없이 완전히 바꿔 쓴(paraphrase) 문장 + 빈칸 (A)(B)."}],
-["무관한 문장",0,{하:"주제에서 확실히 벗어난 문장 1개를 지문 중간에 끼워 넣고, 연속된 다섯 문장 앞에 ①~⑤ 번호.",중:"같은 소재지만 관점이 다른 문장 1개를 끼워 넣기. ①~⑤ 번호.",상:"키워드는 겹치지만 논리 흐름만 깨는 문장 1개를 끼워 넣기. ①~⑤ 번호."}],
+["무관한 문장",0,{하:"주제에서 확실히 벗어난 문장 1개를 지문 중간에 끼워 넣고, 연속된 다섯 문장 앞에 ①~⑤ 번호.",중:"같은 소재지만 관점이 다른 문장 1개를 끼워 넣기. ①~⑤ 번호.",상:"키워드는 겹치지만 논리 흐름만 깨는 문장 1개를 글 중간에 끼워 넣기(맨 끝 금지). ①~⑤ 번호."}],
 ["지칭 추론",0,{하:"밑줄 친 대명사(it 등)가 가리키는 대상 고르기. 대상은 바로 앞 문장에 있음.",중:"인칭·지시대명사(it, they, them, she, this 등) 5개(①~⑤)에 밑줄. 넷은 같은 대상을, 하나만 다른 대상을 가리켜야 하며 그 하나를 고르게 한다. 관계대명사(that, who)와 명사 앞에 붙은 these·that은 밑줄 금지. 지문에 이런 대명사 5개가 없으면 만들지 않는다.",상:"밑줄 친 this 등 지시어가 가리키는 '내용' 고르기. 선지는 영어로 바꿔 쓴(paraphrase) 문장 5개."}],
 ["조건 영작",1,{하:"지문 속 핵심 문장 하나를 우리말로 주고, 영작할 단어 제시 + 조건 1개(예: 관계사 사용).",중:"조건 2~3개(단어 형태 변형, 단어 수 제한 등).",상:"단어 제시 없이 지문 내용(요지 등)을 한 문장으로. 조건 3개 이상(구문, 주어, 단어 수 등)."}],
 ["배열 영작",1,{하:"우리말 + 보기 단어를 그대로 배열.",중:"보기 단어 중 1~2개 형태를 바꿔야 함.",상:"필요 없는 단어 1개 포함 + 1개 형태 변형 + 1개 단어 추가. 어느 단어를 빼고 바꾸고 더하는지는 조건에 밝히지 않는다."}],
-["어법 고쳐 쓰기",1,{하:"밑줄 5개(ⓐ~ⓔ) 중 틀린 것 1개를 찾아 고치기.",중:"밑줄 없이 지문 일부에서 틀린 곳 2개 찾아 고치기.",상:"틀린 곳 개수를 알려 주지 않고(실제 2~3개) 모두 찾아 고치고 고친 이유까지 쓰기."}],
-["요약문 빈칸 쓰기",1,{하:"요약문 빈칸 2개, 첫 글자 제시.",중:"요약문 빈칸 2개, 지문에서 찾아 그대로 쓰기.",상:"요약문 빈칸 2~3개. 정답은 지문 단어의 품사를 바꾼 파생어여야 하고, 지문에 그 형태 그대로 나오는 단어는 정답이 될 수 없다(예: 지문에 creative만 있을 때 creativity). 어떤 단어를 바꿔 쓰는지는 조건에 밝히지 않는다."}]];
+["어법 고쳐 쓰기",1,{하:"밑줄 5개(ⓐ~ⓔ) 중 틀린 것 1개를 찾아 고치기.",중:"밑줄 없이 지문에서 틀린 곳 2개 찾아 고치기. 지문은 빼거나 줄이지 않고 전체를 싣는다.",상:"틀린 곳 개수를 알려 주지 않고(실제 2~3개) 모두 찾아 고치고 고친 이유까지 쓰기. 지문은 전체를 싣고, 틀리게 바꾼 곳은 누가 봐도 어법상 틀린 형태여야 한다(단수·복수가 둘 다 되는 군집명사처럼 다툼이 생기는 것 금지)."}],
+["요약문 빈칸 쓰기",1,{하:"요약문 빈칸 2개, 첫 글자 제시.",중:"요약문은 지문 문장을 옮기지 말고 글 전체를 새 문장으로 요약한다. 빈칸 2개, 지문에서 찾아 그대로 쓰기.",상:"요약문 빈칸 2~3개. 정답은 지문 단어의 품사를 바꾼 파생어여야 하고, 지문에 그 형태 그대로 나오는 단어는 정답이 될 수 없다(예: 지문에 creative만 있을 때 creativity). 어떤 단어를 바꿔 쓰는지는 조건에 밝히지 않는다."}]];
 const LV=["하","중","상"];
 const SAME=new Set(["내용 일치·불일치","주제·제목·요지","요약문 완성","조건 영작","배열 영작","요약문 빈칸 쓰기"]);
 const NOFIX=new Set(["어법|상","어휘|상","내용 일치·불일치|상"]);
@@ -177,7 +177,7 @@ const SCHEMA=`JSON 하나만 출력한다(설명·코드블록 금지). 키:
 "passage":"문제용 지문. 밑줄은 [[①|밑줄 칠 부분]] 형식(번호 없는 밑줄은 [[|this]]). 빈칸은 ________ 또는 ___(A)___. 삽입 위치는 ( ① ). 무관한 문장 번호는 ① 를 문장 앞에. 순서 배열이면 \\"\\"",
 "parts":[["(A)","단락"],...] (순서 배열일 때만, 아니면 []),"summary":"요약문(요약 유형만, 아니면 \\"\\")","conditions":["조건1",...] (서술형만, 아니면 []),
 "options":["선지1","선지2","선지3","선지4","선지5"] (번호 없이, 서술형이면 []),"answer":"객관식은 ①~⑤ (복수면 \\"②, ⑤\\"), 서술형은 모범답안","explanation":"해설",
-"target":"영작 유형만: 영작시킬 지문 문장을 원문 그대로(아니면 \\"\\")","blanks":["빈칸 정답 단어", ...] (요약문 빈칸 쓰기만, 아니면 [])}`;
+"target":"영작 유형만: 영작시킬 지문 문장을 원문 그대로(아니면 \\"\\")","blanks":["빈칸 정답 단어", ...] (요약문 빈칸 쓰기만, 아니면 []),"words":["보기 단어", ...] (배열 영작만, 아니면 [])}`;
 const $=s=>document.querySelector(s);
 const NUM="①②③④⑤";
 const SAMPLE="Many people believe that creativity is a rare gift that only a few are born with. However, research on creative professionals suggests a different picture. Most of them did not wait for inspiration to arrive; instead, they built daily routines that made creative work possible. A novelist might write five hundred words every morning, whether she feels inspired or not. A composer might sit at the piano at the same hour each day. Over time, these small habits produce a large body of work, and among that work, some pieces turn out to be remarkable. In other words, quality often comes from quantity. The person who produces more ideas has more chances to find a good one. This does not mean that talent is meaningless, but it does mean that talent without practice rarely shows itself. So if you want to be more creative, the first step is not to search for a brilliant idea. It is to start making things regularly, even when the results seem ordinary.";
@@ -243,8 +243,8 @@ function renderSheet(){
 function setDl(on){["#dlDoc","#dlHtml","#copy"].forEach(s=>$(s).disabled=!on);}
 function parseJSON(t){const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<0)throw new Error("형식 오류");return JSON.parse(t.slice(a,b+1));}
 function pickTarget(){const c=[0,0,0,0,0];items.forEach(i=>{if(i.q&&/^[①-⑤]$/.test((i.q.answer||"").trim()))c[NUM.indexOf(i.q.answer.trim())]++;});const m=Math.min(...c);const cand=c.map((v,i)=>v===m?i:-1).filter(i=>i>=0);return NUM[cand[Math.floor(Math.random()*cand.length)]];}
-/*CHECK-BEGIN — 코드 검사: AI 없이 원문과 대조하는 부분 */
-const CN="①②③④⑤";
+/*CHECK-BEGIN — 코드 검사와 코드 다듬기: AI 없이 원문과 대조하고, 섞기·번호 매기기처럼 기계적인 일은 코드가 한다 */
+const CN="①②③④⑤";const AL="ⓐⓑⓒⓓⓔⓕⓖ";
 const nz=s=>String(s==null?"":s).replace(/\s+/g," ").trim();
 const sentsOf=t=>nz(t).split(/(?<=[.!?])\s+/).filter(Boolean);
 const circ=s=>(String(s).match(/[①-⑤]/g)||[]);
@@ -252,6 +252,7 @@ const wordsOf=t=>new Set(String(t).toLowerCase().match(/[a-z']+/g)||[]);
 const isW=t=>TYPES.find(x=>x[0]===t)[1]===1;
 const ENG=new Set(["조건 영작","배열 영작"]);
 const BLANK="____________________";
+const shuffled=a=>{const b=a.slice();if(b.length<2)return b;for(let t=0;t<20;t++){for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}if(b.some((x,i)=>x!==a[i]))break;}return b;};
 // 밑줄·빈칸 밖의 글자가 원문과 같은지 대조하고, 밑줄마다 원문에서 그 자리에 있던 말을 찾는다
 function align(p,src){
  const marks=[];const S=nz(src);
@@ -272,35 +273,45 @@ function align(p,src){
  return {marks};
 }
 function codeCheck(type,lv,q,src){
- const E=[];const S=nz(src);const p=q.passage||"";const ans=String(q.answer||"");const opts=q.options||[];const a=circ(ans);
+ const E=(q._err||[]).slice();const S=nz(src);const p=q.passage||"";const ans=String(q.answer||"");const opts=q.options||[];const a=circ(ans);const inst=String(q.instruction||"");
  if(!isW(type)){
   const multi=(type==="어휘"&&lv==="상")||(type==="내용 일치·불일치"&&lv==="상");
   if(opts.length!==5)E.push(`선지가 ${opts.length}개`);
+  if(multi&&opts.some(o=>/^[\s①-⑤,·]+$/.test(String(o))))E.push("선지가 번호 조합임(모두 고르기는 선지 5개를 그대로 두고 답만 번호 두 개)");
   if(!a.length)E.push("정답 번호가 없음");else if(multi&&a.length!==2)E.push(`정답이 ${a.length}개(2개여야 함)`);else if(!multi&&a.length!==1)E.push("정답이 하나가 아님");
  }
  const chosen=a.length?String(opts[CN.indexOf(a[0])]||""):"";
  if(type==="어법"||(type==="어휘"&&lv!=="하")||type==="지칭 추론"||(type==="어법 고쳐 쓰기"&&lv==="하")){
   const r=align(p,S);const ch=r.marks.filter(m=>m.changed),n=r.marks.length;
+  const labs=r.marks.map(m=>m.label).join("");
   if(r.err)E.push(r.err);
-  else if(type==="지칭 추론"){if(ch.length)E.push("밑줄 친 말이 원문과 다름");if(lv==="중"&&n!==5)E.push(`밑줄이 ${n}개(5개여야 함)`);if(!n)E.push("밑줄이 없음");}
+  else if(type==="지칭 추론"){if(ch.length)E.push("밑줄 친 말이 원문과 다름");if(lv==="중"&&n!==5)E.push(`밑줄이 ${n}개(5개여야 함)`);if(!n)E.push("밑줄이 없음");if(lv==="중"&&n===5&&labs!==CN)E.push("밑줄 번호가 ①~⑤ 순서가 아님");}
   else if(type==="어법"&&lv==="상"){
-   if(n!==7)E.push(`밑줄이 ${n}개(7개여야 함)`);
+   if(n!==7)E.push(`밑줄이 ${n}개(7개여야 함)`);else if(labs!==AL)E.push("밑줄 기호가 ⓐ~ⓖ 순서가 아님");
    if(ch.length<2||ch.length>4)E.push(`틀리게 바꾼 곳이 ${ch.length}개(2~4개여야 함)`);
    const c=parseInt((chosen.match(/\d+/)||[])[0]);if(c&&c!==ch.length)E.push(`정답은 ${c}개인데 실제로 바꾼 곳은 ${ch.length}개`);
+   if(r.marks.filter(m=>nz(m.text).split(" ").length>=2).length<5)E.push("밑줄이 구·절 단위가 아님(한 단어짜리 밑줄이 너무 많음)");
   }else{
    const want=(type==="어휘"&&lv==="상")?2:1;
-   if(n!==5)E.push(`밑줄이 ${n}개(5개여야 함)`);
+   if(n!==5)E.push(`밑줄이 ${n}개(5개여야 함)`);else if(type!=="어법 고쳐 쓰기"&&labs!==CN)E.push("밑줄 번호가 ①~⑤ 순서가 아님");
    if(ch.length!==want)E.push(`원문과 다르게 바꾼 밑줄이 ${ch.length}개(${want}개여야 함)${ch.length?": "+ch.map(m=>m.label+" "+m.orig+"→"+m.text).join(", "):""}`);
    else if(type!=="어법 고쳐 쓰기"&&ch.map(m=>m.label).sort().join()!==a.slice().sort().join())E.push(`정답 ${ans}와 실제로 바꾼 밑줄(${ch.map(m=>m.label).join(", ")})이 다름`);
+   if(type==="어법"&&lv==="중"&&r.marks.filter(m=>nz(m.text).split(" ").length>=2).length<3)E.push("밑줄이 구·절 단위가 아님(한 단어짜리 밑줄이 너무 많음)");
   }
  }
- if(type==="빈칸 추론"){const r=align(p,S);if(r.err)E.push(r.err);else if(!r.marks.some(m=>m.text==null))E.push("빈칸이 없음");}
+ if(type==="빈칸 추론"){const r=align(p,S);const bl=r.marks.filter(m=>m.text==null);if(r.err)E.push(r.err);else if(!bl.length)E.push("빈칸이 없음");else{const L=bl.map(m=>m.label).join("");if(L&&L!==L.split("").sort().join(""))E.push("빈칸 (A)(B)가 지문에 나오는 순서와 다름");}}
+ if(type==="주제·제목·요지"){
+  if(lv==="하"&&!/요지/.test(inst))E.push("이 칸은 요지를 묻는 칸인데 발문에 '요지'가 없음");
+  if(lv==="중"&&(/제목|title/i.test(inst)||!/주제|topic/i.test(inst)))E.push("이 칸은 주제를 묻는 칸인데 발문이 제목을 묻거나 주제를 묻지 않음");
+  if(lv==="상"&&!/제목|title/i.test(inst))E.push("이 칸은 제목을 묻는 칸인데 발문에 '제목'이 없음");
+ }
  if(type==="문장 삽입"){
   const re=/\(\s*[①-⑤a-e]\s*\)/g;const gs=lv==="상"?(q.given2||[]).map(g=>nz(g&&g[1])):[nz(q.given)];
   if(lv==="상"&&gs.length!==2)E.push("주어진 문장이 2개가 아님");
   if((p.match(re)||[]).length!==5)E.push("위치 표시가 5개가 아님");
   if(gs.some(g=>!g||!S.includes(g)))E.push("주어진 문장이 지문 문장과 다름");
   else{
+   if(gs.some(g=>S.startsWith(g)))E.push("글의 첫 문장을 빼서 주어진 문장으로 씀(중간 문장이어야 함)");
    let rest=S;gs.forEach(g=>rest=nz(rest.replace(g," ")));
    if(nz(p.replace(re," "))!==rest)E.push("문장을 뺀 나머지 지문이 원문과 다름");
    else{
@@ -317,49 +328,121 @@ function codeCheck(type,lv,q,src){
   if((p.match(/[①-⑤]/g)||[]).length!==5)E.push("번호가 5개가 아님");
   if(extra.length!==1)E.push(`원문에 없는 문장이 ${extra.length}개(끼워 넣은 문장은 1개여야 함)`);
   else if(nz(ps.filter(x=>x!==extra[0]).join(" "))!==S)E.push("끼워 넣은 문장을 빼도 원문과 다름");
-  else{const i=flat.indexOf(extra[0]);const b=flat.slice(0,i).trim().slice(-1);if(!/[①-⑤]/.test(b))E.push("끼워 넣은 문장 앞에 번호가 없음");else if(a[0]&&b!==a[0])E.push(`정답은 ${a[0]}인데 끼워 넣은 문장은 ${b}`);}
+  else{const i=flat.indexOf(extra[0]);const b=flat.slice(0,i).trim().slice(-1);if(!/[①-⑤]/.test(b))E.push("끼워 넣은 문장 앞에 번호가 없음");else if(a[0]&&b!==a[0])E.push(`정답은 ${a[0]}인데 끼워 넣은 문장은 ${b}`);
+   if(ps[ps.length-1]===extra[0])E.push("끼워 넣은 문장이 글 맨 끝에 있음(중간이어야 함)");}
  }
- if(type==="순서 배열"){
+ if(type==="순서 배열"&&!(q._err||[]).length){
   const parts=q.parts||[];const want={하:3,중:4}[lv];
   if(want&&parts.length!==want)E.push(`단락이 ${parts.length}개(${want}개여야 함)`);if(lv==="상"&&parts.length<5)E.push(`단락이 ${parts.length}개(문장 단위여야 함)`);
   const order=chosen.match(/[A-F]/g)||[];
   if(order.length!==parts.length)E.push("정답 선지에서 순서를 읽을 수 없음");
-  else if(nz([q.given].concat(order.map(L=>(parts.find(x=>String(x[0]).includes(L))||[])[1]||"")).join(" "))!==S)E.push("정답 순서대로 이어도 원문이 되지 않음");
+  else{const J=nz([q.given].concat(order.map(L=>(parts.find(x=>String(x[0]).includes(L))||[])[1]||"")).join(" "));
+   // 상은 문장 단위라 지문의 이어진 일부만 써도 된다. 하·중은 지문 전체여야 한다.
+   if(!(lv==="상"?S.includes(J):J===S))E.push("정답 순서대로 이어도 원문이 되지 않음");
+   if(order.join("")==="ABCDEF".slice(0,order.length))E.push("단락이 섞이지 않음");}
  }
- if(ENG.has(type)){const t=nz(q.target);if(t&&!S.includes(t))E.push("영작 대상 문장(target)이 지문 문장과 다름");}
+ if(ENG.has(type)){const t=nz(q.target).replace(/[.!?]+$/,"");if(t&&!S.includes(t))E.push("영작 대상 문장(target)이 지문 문장과 다름");}
+ if(type==="배열 영작"&&!(Array.isArray(q.words)&&q.words.length>=3))E.push("보기 단어 목록(words)이 없음");
+ if(type==="조건 영작"&&(lv==="하"||/주어진 (단어|어구|낱말)/.test(inst))&&!(Array.isArray(q.words)&&q.words.length>=2))E.push("제시 단어 목록(words)이 없음");
+ if(type==="배열 영작"&&Array.isArray(q.words)&&q.words.length>=3){
+  // 보기 단어로 모범답안을 실제로 만들 수 있는지 낱말 수를 맞춰 본다
+  const tok=x=>String(x).toLowerCase().match(/[a-z0-9']+/g)||[];const t=nz(q.target);
+  if(t&&S.includes(t.replace(/[.!?]+$/,""))){
+   const need=tok(t),have=tok(q.words.join(" "));const cnt=a=>a.reduce((m,w)=>(m[w]=(m[w]||0)+1,m),{});const N=cnt(need),H=cnt(have);
+   const extra=[],miss=[];Object.keys(H).forEach(w=>{for(let i=0;i<H[w]-(N[w]||0);i++)extra.push(w);});Object.keys(N).forEach(w=>{for(let i=0;i<N[w]-(H[w]||0);i++)miss.push(w);});
+   const d=`남는 단어: ${extra.join(", ")||"없음"} / 모자란 단어: ${miss.join(", ")||"없음"}`;
+   if(lv==="하"&&(extra.length||miss.length))E.push("보기 단어로 모범답안이 그대로 만들어지지 않음("+d+")");
+   if(lv==="중"&&!(extra.length===miss.length&&extra.length>=1&&extra.length<=2))E.push("형태를 바꿀 단어가 1~2개가 아님("+d+")");
+   if(lv==="상"&&!(extra.length===2&&miss.length===2))E.push("필요 없는 단어 1개·형태 변형 1개·추가 단어 1개 구성이 아님("+d+")");
+  }
+ }
  if(type==="요약문 빈칸 쓰기"&&lv!=="하"){
   const b=(q.blanks||[]).map(x=>String(x).toLowerCase().trim()).filter(Boolean),W=wordsOf(S);
   if(!b.length)E.push("빈칸 정답 목록(blanks)이 없음");
   else if(lv==="상"){const bad=b.filter(x=>W.has(x));if(bad.length)E.push(`정답 ${bad.join(", ")}이(가) 지문에 그대로 있음(품사를 바꾼 파생어여야 함)`);}
   else{const bad=b.filter(x=>!W.has(x));if(bad.length)E.push(`정답 ${bad.join(", ")}이(가) 지문에 없음(지문에서 찾아 쓰는 칸)`);}
  }
+ if((type==="요약문 빈칸 쓰기"&&lv!=="하")||(type==="요약문 완성"&&lv==="상")){
+  // 요약문이 지문 문장을 그대로 옮겼는지: 빈칸 사이 토막에서 여섯 단어가 연달아 지문과 같으면 걸린다
+  const flatS=" "+(S.toLowerCase().match(/[a-z']+/g)||[]).join(" ")+" ";
+  const copied=String(q.summary||"").split(/_{2,}(?:\s*\(\s*[A-C]\s*\)\s*_{2,})?|\(\s*[A-C]\s*\)/).some(c=>{const w=c.toLowerCase().match(/[a-z']+/g)||[];for(let i=0;i+6<=w.length;i++)if(flatS.includes(" "+w.slice(i,i+6).join(" ")+" "))return true;return false;});
+  if(copied)E.push("요약문이 지문 문장을 그대로 옮김(글 전체를 새 문장으로 요약해야 함)");
+ }
  return E;
 }
-// 받은 문항을 시험지에 실을 형태로 다듬는다(지문 되살리기, 영작 대상 문장 가리기)
-function finalize(q,type,src){
+// 밑줄 번호가 나오는 순서와 다르면 순서대로 다시 매기고, 정답·해설·선지도 같이 바꾼다
+function relabel(q,type,lv){
+ const set=(type==="어법"&&lv==="상")?AL:CN;const found=[];String(q.passage||"").replace(/\[\[(.*?)\|/g,(m,l)=>{found.push(l.trim());return m;});
+ if(found.length!==set.length||found.join("")===set||found.some(l=>l.length!==1||!set.includes(l))||new Set(found).size!==found.length)return;
+ const map={};found.forEach((l,i)=>map[l]=set[i]);const sw=s=>String(s==null?"":s).replace(new RegExp("["+set+"]","g"),c=>map[c]||c);
+ let i=0;q.passage=q.passage.replace(/\[\[(.*?)\|/g,()=>"[["+set[i++]+"|");q.explanation=sw(q.explanation);
+ if(set===AL)return;
+ const opts=q.options||[];
+ if(opts.some(o=>/^[\s①-⑤,·]+$/.test(String(o)))){q.options=opts.map(sw);q.answer=sw(q.answer);return;}
+ if(opts.length===5){const n=new Array(5);found.forEach((l,j)=>{n[CN.indexOf(map[l])]=sw(opts[CN.indexOf(l)]);});q.options=n;}
+ q.answer=sw(q.answer);
+}
+// 순서 배열: 단락을 섞고 기호를 붙이고 선지 5개를 만드는 일은 코드가 한다
+function shuffleOrder(q,lv,src,tgt){
+ const S=nz(src);const parts=(q.parts||[]).filter(x=>x&&x[1]);const n=parts.length;if(n<3)return "단락이 3개보다 적음";
+ const J=idx=>nz([q.given].concat(idx.map(i=>parts[i][1])).join(" "));const ok=j=>lv==="상"?S.includes(j):j===S;
+ let order=parts.map((_,i)=>i);
+ if(!ok(J(order))){const a=circ(q.answer)[0];const L=String((q.options||[])[CN.indexOf(a)]||"").match(/[A-F]/g)||[];const idx=L.map(l=>parts.findIndex(x=>String(x[0]).includes(l)));if(idx.length!==n||idx.includes(-1)||!ok(J(idx)))return "단락을 원문 순서대로 이어도 지문이 되지 않음";order=idx;}
+ const orig=order.map(i=>parts[i]);const oldLab=orig.map(p=>(String(p[0]).match(/[A-F]/)||[""])[0]);const LAB="ABCDEF";
+ const perm=shuffled(orig.map((_,i)=>i));               // perm[자리] = 원문 순서 번호
+ const newLab=orig.map((_,oi)=>LAB[perm.indexOf(oi)]);  // 원문 k번째 단락의 새 기호
+ q.parts=perm.map((oi,pos)=>["("+LAB[pos]+")",orig[oi][1]]);
+ const str=arr=>arr.map(l=>"("+l+")").join("-");const correct=str(newLab);const seen=new Set([correct]);const wrong=[];
+ for(let t=0;t<200&&wrong.length<4;t++){const c=str(shuffled(newLab));if(!seen.has(c)){seen.add(c);wrong.push(c);}}
+ if(wrong.length<4)return "선지를 만들 수 없음";
+ const slot=tgt&&CN.includes(tgt)?CN.indexOf(tgt):Math.floor(Math.random()*5);wrong.splice(slot,0,correct);
+ q.options=wrong;q.answer=CN[slot];
+ const m={};oldLab.forEach((l,k)=>{if(l)m[l]=newLab[k];});q.explanation=String(q.explanation||"").replace(/\(([A-F])\)/g,(x,l)=>"("+(m[l]||l)+")");
+ if(!/순서/.test(String(q.instruction||"")))q.instruction="주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?";
+ return "";
+}
+// 받은 문항을 시험지에 실을 형태로 다듬는다
+function finalize(q,type,src,lv,tgt){
+ q._err=[];
  if(q.passage==="="||(SAME.has(type)&&!/\[\[|_{3,}|\( ?[①-⑤a-e] ?\)/.test(q.passage||"")))q.passage=src.trim();
- q.options=(q.options||[]).map(o=>String(o).replace(/^\s*[①-⑤]\s*/,""));
+ // 선지 앞 번호는 떼되, "①, ⑤"처럼 번호 묶음이 선지 자체인 경우는 그대로 둔다
+ q.options=(q.options||[]).map(o=>{o=String(o);return /^[\s①-⑤ⓐ-ⓖ,·와과및and&]+$/.test(o)?o.trim():o.replace(/^\s*[①-⑤]\s*(?![,·①-⑤])/,"");});
+ if(!(type==="문장 삽입"&&lv==="상"))q.given2=[];
+ if(q.summary)q.summary=String(q.summary).replace(/\(\s*([A-C])\s*\)\s*_+\s*\(\s*\1\s*\)\s*_+/g,"___($1)___");
+ if(type==="순서 배열"){const e=shuffleOrder(q,lv,src,tgt);if(e)q._err.push(e);q.passage="";}
+ if(type==="어법"||(type==="어휘"&&lv!=="하")||(type==="지칭 추론"&&lv==="중"))relabel(q,type,lv);
+ if(type==="지칭 추론"&&lv!=="중")q.passage=String(q.passage||"").replace(/\[\[[^|\]]*\|/g,"[[|");
+ if(type==="무관한 문장")q.instruction="다음 글에서 전체 흐름과 관계 없는 문장은?";
  if(ENG.has(type)){
-  let P=nz(src);const A=nz(q.answer);const hide=new Set(sentsOf(P).filter(s=>A.includes(s)));const t=nz(q.target);if(t&&P.includes(t))hide.add(t);
-  hide.forEach(s=>{P=P.replace(s,BLANK);});q.passage=P;q.hidden=hide.size;
+  // 영작할 문장을 지문에서 가린다. 답이 문장의 일부(절)면 그 부분만 가린다
+  let P=nz(src);const A=nz(q.answer);const strip=s=>s.replace(/[.!?]+$/,"");const hide=[];
+  sentsOf(P).forEach(s=>{if(A.includes(strip(s)))hide.push(s);});
+  let t=strip(nz(q.target));
+  if(t&&P.includes(t)&&!hide.some(h=>h.includes(t))){
+   if(!A.includes(t)){const cl=t.split(/(?<=[,;:])\s+/);let best="";for(let i=0;i<cl.length;i++)for(let j=i;j<cl.length;j++){const c=strip(cl.slice(i,j+1).join(" ").replace(/[,;:]$/,""));if(c.length>best.length&&A.includes(c))best=c;}if(best.length>=15)t=best;}
+   hide.push(t);}
+  hide.forEach(s=>{P=P.replace(s,BLANK);});q.passage=P;q.hidden=hide.length;
+  if(Array.isArray(q.words)&&q.words.length>=2){q.words=type==="배열 영작"?shuffled(q.words.map(String)):q.words.map(String);q.given=(q.given?String(q.given).trim()+"\n":"")+"<보기> "+q.words.join(" / ");}
  }
  return q;
 }
 function buildPrompt(type,lv,psg,tgt,others,fb){
- const rule=TYPES.find(x=>x[0]===type)[2][lv];const w=isW(type);
+ const rule=TYPES.find(x=>x[0]===type)[2][lv];const w=isW(type);const ord=type==="순서 배열";
  return `너는 한국 고등학교 영어 내신 변형 문제를 만드는 출제자의 조수다.
 [유형] ${type}${w?" (서술형)":""}
 [난이도] ${lv}
 [이 칸의 출제 규칙] ${rule}
 ${COMMON}
-${tgt?`[정답 번호] 정답이 반드시 ${tgt}번이 되도록 선지를 배치한다.`:""}
+${tgt&&!ord?`[정답 번호] 정답이 반드시 ${tgt}번이 되도록 선지를 배치한다.`:""}
 ${others?`[같은 지문으로 이미 낸 문항] ${others} — 이 문항들과 정답 힌트가 겹치지 않게.`:""}
 ${fb?`[직전 시도에서 검사에 걸린 점] ${fb} — 이번에는 반드시 고친다.`:""}
 [지문]
 ${psg}
 
 ${SAME.has(type)||(type==="어휘"&&lv==="하")?'[중요] 이 유형은 지문을 바꾸지 않으므로 passage 값은 "=" 한 글자만 쓴다(지문을 다시 쓰지 말 것).':""}
-${ENG.has(type)?'[중요] 지문 문장을 영작시키는 문제면 target 키에 그 문장을 지문에 있는 그대로 적는다(시험지에서는 그 문장을 가리고 싣는다). 발문과 given에는 영작할 우리말만 주고 영어 정답 문장을 노출하지 않는다.':""}
+${ord?'[중요] 단락은 섞지 말고 원문 순서 그대로 parts에 (A), (B), (C)… 기호를 붙여 적는다. options는 []로, answer는 ""로 비워 둔다. 섞기와 선지는 프로그램이 만든다. 해설에서는 단락을 네가 붙인 (A), (B)… 기호로 가리키면 프로그램이 섞은 뒤 기호를 맞춰 준다. 네 일은 단서가 분명한 자리에서 단락을 나누고, 왜 그 순서인지 해설을 쓰는 것이다.':""}
+${ENG.has(type)?'[중요] 지문 문장을 영작시키는 문제면 target 키에 그 문장(또는 영작시킬 절)을 지문에 있는 그대로 적는다(시험지에서는 그 부분을 가리고 싣는다). 발문과 given에는 영작할 우리말만 주고 영어 정답 문장을 노출하지 않는다. 학생에게 줄 제시 단어(보기)가 있으면 words 키에 배열로 적는다(프로그램이 <보기>로 싣는다). 발문에서 "주어진 단어"라고 했으면 words가 반드시 있어야 한다.':""}
+${type==="배열 영작"?'[중요] 보기는 한 단어씩 나눠 words 키에 배열로 적고, 발문이나 given에는 보기를 쓰지 않는다. 순서는 프로그램이 섞어서 <보기>로 싣는다. 같은 단어가 모범답안에 두 번 나오면 보기에도 두 번 적는다. 필요 없는 단어를 섞었거나 단어를 더해야 하면 그 사실을 조건에 밝힌다(어느 단어인지는 밝히지 않는다).':""}
 ${type==="요약문 빈칸 쓰기"?'[중요] blanks 키에 빈칸 정답 단어를 순서대로 적는다.':""}
 ${SCHEMA}`;
 }
@@ -372,7 +455,7 @@ async function gen(it,fb){
  const r=await sample(buildPrompt(it.type,it.lv,psg,tgt,others,fb),{modelTier:it.lv==="상"?"complex":"default",cache:false});
  const q=parseJSON(r.text);
  if(q.skip&&!q.instruction)return {skip:String(q.skip)};
- finalize(q,it.type,psg);
+ finalize(q,it.type,psg,it.lv,tgt);
  return q;
 }
 async function verify(it){
